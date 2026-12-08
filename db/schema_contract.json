@@ -1,0 +1,7127 @@
+{
+  "database": "incident_management",
+  "schema": "ims",
+  "sequences": [
+    {
+      "name": "ei_incident_number_seq",
+      "incident_kind": "ei",
+      "prefix": "INC",
+      "digits": 12,
+      "type": "bigint",
+      "start": 1,
+      "increment": 1,
+      "min": 1,
+      "max": 999999999999,
+      "cycle": false
+    },
+    {
+      "name": "mi_incident_number_seq",
+      "incident_kind": "mi",
+      "prefix": "MI",
+      "digits": 12,
+      "type": "bigint",
+      "start": 1,
+      "increment": 1,
+      "min": 1,
+      "max": 999999999999,
+      "cycle": false
+    }
+  ],
+  "indexes": [
+    {
+      "name": "pk_app_user",
+      "table": "app_user",
+      "logical": "User",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_app_user_1",
+      "table": "app_user",
+      "logical": "User",
+      "columns": [
+        "identity_source",
+        "external_subject"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "uq_app_user_2",
+      "table": "app_user",
+      "logical": "User",
+      "columns": [
+        "identity_source",
+        "login"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_support_team",
+      "table": "support_team",
+      "logical": "Team",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_support_team_1",
+      "table": "support_team",
+      "logical": "Team",
+      "columns": [
+        "code"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_team_membership",
+      "table": "team_membership",
+      "logical": "Membership",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_team_membership_1",
+      "table": "team_membership",
+      "logical": "Membership",
+      "columns": [
+        "user_id",
+        "team_id",
+        "started_at"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_integration_client",
+      "table": "integration_client",
+      "logical": "Client",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_integration_client_1",
+      "table": "integration_client",
+      "logical": "Client",
+      "columns": [
+        "code"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_action_actor",
+      "table": "action_actor",
+      "logical": "Actor",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "pk_product",
+      "table": "product",
+      "logical": "Product",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_product_1",
+      "table": "product",
+      "logical": "Product",
+      "columns": [
+        "code"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_problem_type",
+      "table": "problem_type",
+      "logical": "Problem",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_problem_type_1",
+      "table": "problem_type",
+      "logical": "Problem",
+      "columns": [
+        "code"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_urgency_level",
+      "table": "urgency_level",
+      "logical": "Urgency",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_urgency_level_1",
+      "table": "urgency_level",
+      "logical": "Urgency",
+      "columns": [
+        "code"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_impact_level",
+      "table": "impact_level",
+      "logical": "Impact",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_impact_level_1",
+      "table": "impact_level",
+      "logical": "Impact",
+      "columns": [
+        "code"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_incident_status",
+      "table": "incident_status",
+      "logical": "Status",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_incident_status_1",
+      "table": "incident_status",
+      "logical": "Status",
+      "columns": [
+        "code"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_completion_substatus",
+      "table": "completion_substatus",
+      "logical": "Substatus",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_completion_substatus_1",
+      "table": "completion_substatus",
+      "logical": "Substatus",
+      "columns": [
+        "code"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_completion_reason",
+      "table": "completion_reason",
+      "logical": "Reason",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_completion_reason_1",
+      "table": "completion_reason",
+      "logical": "Reason",
+      "columns": [
+        "code"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_allowed_completion_result",
+      "table": "allowed_completion_result",
+      "logical": "AllowedResult",
+      "columns": [
+        "incident_kind",
+        "reason_id",
+        "substatus_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "pk_sla_period_kind",
+      "table": "sla_period_kind",
+      "logical": "PeriodKind",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_sla_period_kind_1",
+      "table": "sla_period_kind",
+      "logical": "PeriodKind",
+      "columns": [
+        "code"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_ei_sla_rule",
+      "table": "ei_sla_rule",
+      "logical": "EiRule",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_ei_sla_rule_1",
+      "table": "ei_sla_rule",
+      "logical": "EiRule",
+      "columns": [
+        "product_id",
+        "problem_id",
+        "edition"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_mi_sla_rule",
+      "table": "mi_sla_rule",
+      "logical": "MiRule",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_mi_sla_rule_1",
+      "table": "mi_sla_rule",
+      "logical": "MiRule",
+      "columns": [
+        "impact_id",
+        "edition"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_incident",
+      "table": "incident",
+      "logical": "Incident",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_incident_1",
+      "table": "incident",
+      "logical": "Incident",
+      "columns": [
+        "number"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_single_incident",
+      "table": "single_incident",
+      "logical": "Ei",
+      "columns": [
+        "incident_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "pk_mass_incident",
+      "table": "mass_incident",
+      "logical": "Mi",
+      "columns": [
+        "incident_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "pk_ei_sla_assignment",
+      "table": "ei_sla_assignment",
+      "logical": "EiSelection",
+      "columns": [
+        "incident_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "pk_mi_sla_assignment",
+      "table": "mi_sla_assignment",
+      "logical": "MiSelection",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_mi_sla_assignment_1",
+      "table": "mi_sla_assignment",
+      "logical": "MiSelection",
+      "columns": [
+        "incident_id",
+        "sequence"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_ei_mass_link",
+      "table": "ei_mass_link",
+      "logical": "EiMass",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "pk_mi_cause_link",
+      "table": "mi_cause_link",
+      "logical": "Cause",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "pk_ei_duplicate_link",
+      "table": "ei_duplicate_link",
+      "logical": "EiDup",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "pk_mi_duplicate_link",
+      "table": "mi_duplicate_link",
+      "logical": "MiDup",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "pk_clarification_request",
+      "table": "clarification_request",
+      "logical": "Request",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "pk_incident_completion",
+      "table": "incident_completion",
+      "logical": "Completion",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_incident_completion_1",
+      "table": "incident_completion",
+      "logical": "Completion",
+      "columns": [
+        "incident_id",
+        "ordinal"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_completion_basis",
+      "table": "completion_basis",
+      "logical": "CompletionBasis",
+      "columns": [
+        "completion_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "pk_incident_reopen",
+      "table": "incident_reopen",
+      "logical": "Reopen",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_incident_reopen_1",
+      "table": "incident_reopen",
+      "logical": "Reopen",
+      "columns": [
+        "completion_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_sla_period",
+      "table": "sla_period",
+      "logical": "SlaPeriod",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_sla_period_1",
+      "table": "sla_period",
+      "logical": "SlaPeriod",
+      "columns": [
+        "incident_id",
+        "sequence"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_sla_period_basis",
+      "table": "sla_period_basis",
+      "logical": "SlaPeriodBasis",
+      "columns": [
+        "period_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "pk_integration_message",
+      "table": "integration_message",
+      "logical": "Message",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_integration_message_1",
+      "table": "integration_message",
+      "logical": "Message",
+      "columns": [
+        "client_id",
+        "direction",
+        "external_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_delivery_attempt",
+      "table": "delivery_attempt",
+      "logical": "Attempt",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_delivery_attempt_1",
+      "table": "delivery_attempt",
+      "logical": "Attempt",
+      "columns": [
+        "message_id",
+        "ordinal"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_incident_note",
+      "table": "incident_note",
+      "logical": "Note",
+      "columns": [
+        "event_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "pk_incident_event",
+      "table": "incident_event",
+      "logical": "Event",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_incident_event_1",
+      "table": "incident_event",
+      "logical": "Event",
+      "columns": [
+        "incident_id",
+        "sequence"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_incident_attribute_change",
+      "table": "incident_attribute_change",
+      "logical": "Change",
+      "columns": [
+        "event_id",
+        "attribute_path"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "pk_cause_result_delivery",
+      "table": "cause_result_delivery",
+      "logical": "CauseResult",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "uq_cause_result_delivery_1",
+      "table": "cause_result_delivery",
+      "logical": "CauseResult",
+      "columns": [
+        "cause_link_id",
+        "completion_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "unique_constraint",
+      "scenarios": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "rationale": "Логический альтернативный ключ; точный поиск и защита повторов",
+      "dependency": null
+    },
+    {
+      "name": "pk_admin_event",
+      "table": "admin_event",
+      "logical": "AdminEvent",
+      "columns": [
+        "id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "pk_admin_attribute_change",
+      "table": "admin_attribute_change",
+      "logical": "AdminChange",
+      "columns": [
+        "event_id",
+        "attribute_path"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": null,
+      "origin": "primary_key",
+      "scenarios": "Поиск строки/ссылочная целостность PK",
+      "rationale": "Поиск строки/ссылочная целостность PK",
+      "dependency": null
+    },
+    {
+      "name": "ux_support_team_3",
+      "table": "support_team",
+      "logical": "Team",
+      "columns": [
+        "purpose"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": "purpose='coordinators'",
+      "origin": "explicit",
+      "scenarios": "Одна системная команда координаторов, включая неактивную",
+      "rationale": "Одна системная команда координаторов, включая неактивную",
+      "dependency": null
+    },
+    {
+      "name": "ux_team_membership_3",
+      "table": "team_membership",
+      "logical": "Membership",
+      "columns": [
+        "user_id",
+        "team_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": "ended_at IS NULL",
+      "origin": "explicit",
+      "scenarios": "Одно активное членство пары",
+      "rationale": "Одно активное членство пары",
+      "dependency": null
+    },
+    {
+      "name": "ux_action_actor_2",
+      "table": "action_actor",
+      "logical": "Actor",
+      "columns": [
+        "user_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": "user_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Один Actor пользователя",
+      "rationale": "Один Actor пользователя",
+      "dependency": null
+    },
+    {
+      "name": "ux_action_actor_3",
+      "table": "action_actor",
+      "logical": "Actor",
+      "columns": [
+        "client_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": "client_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Один Actor интеграции",
+      "rationale": "Один Actor интеграции",
+      "dependency": null
+    },
+    {
+      "name": "ux_action_actor_4",
+      "table": "action_actor",
+      "logical": "Actor",
+      "columns": [
+        "kind"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": "kind='system'",
+      "origin": "explicit",
+      "scenarios": "Единственный системный Actor",
+      "rationale": "Единственный системный Actor",
+      "dependency": null
+    },
+    {
+      "name": "ux_ei_mass_link_2",
+      "table": "ei_mass_link",
+      "logical": "EiMass",
+      "columns": [
+        "ei_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": "ended_at IS NULL",
+      "origin": "explicit",
+      "scenarios": "Один активный МИ ЕИ",
+      "rationale": "Один активный МИ ЕИ",
+      "dependency": null
+    },
+    {
+      "name": "ux_mi_cause_link_2",
+      "table": "mi_cause_link",
+      "logical": "Cause",
+      "columns": [
+        "effect_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": "ended_at IS NULL",
+      "origin": "explicit",
+      "scenarios": "Одна активная причина следствия",
+      "rationale": "Одна активная причина следствия",
+      "dependency": null
+    },
+    {
+      "name": "ux_ei_duplicate_link_2",
+      "table": "ei_duplicate_link",
+      "logical": "EiDup",
+      "columns": [
+        "duplicate_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": "ended_at IS NULL",
+      "origin": "explicit",
+      "scenarios": "Один активный мастер ЕИ-дубля",
+      "rationale": "Один активный мастер ЕИ-дубля",
+      "dependency": null
+    },
+    {
+      "name": "ux_mi_duplicate_link_2",
+      "table": "mi_duplicate_link",
+      "logical": "MiDup",
+      "columns": [
+        "duplicate_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": "ended_at IS NULL",
+      "origin": "explicit",
+      "scenarios": "Один активный мастер МИ-дубля",
+      "rationale": "Один активный мастер МИ-дубля",
+      "dependency": null
+    },
+    {
+      "name": "ux_clarification_request_2",
+      "table": "clarification_request",
+      "logical": "Request",
+      "columns": [
+        "incident_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": "confirmed_at IS NOT NULL AND finished_at IS NULL",
+      "origin": "explicit",
+      "scenarios": "Один действующий подтверждённый запрос ЕИ",
+      "rationale": "Один действующий подтверждённый запрос ЕИ",
+      "dependency": null
+    },
+    {
+      "name": "ux_mi_sla_assignment_3",
+      "table": "mi_sla_assignment",
+      "logical": "MiSelection",
+      "columns": [
+        "incident_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": "ended_at IS NULL",
+      "origin": "explicit",
+      "scenarios": "Один текущий норматив МИ",
+      "rationale": "Один текущий норматив МИ",
+      "dependency": null
+    },
+    {
+      "name": "ux_sla_period_3",
+      "table": "sla_period",
+      "logical": "SlaPeriod",
+      "columns": [
+        "incident_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": "ended_at IS NULL",
+      "origin": "explicit",
+      "scenarios": "Один открытый период SLA",
+      "rationale": "Один открытый период SLA",
+      "dependency": null
+    },
+    {
+      "name": "ux_incident_note_2",
+      "table": "incident_note",
+      "logical": "Note",
+      "columns": [
+        "message_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": "kind='cc_reply' AND message_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Не более одного текста ответа на Message",
+      "rationale": "Не более одного текста ответа на Message",
+      "dependency": null
+    },
+    {
+      "name": "ux_completion_basis_2",
+      "table": "completion_basis",
+      "logical": "CompletionBasis",
+      "columns": [
+        "request_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": "request_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Одно завершение по сроку конкретного Request",
+      "rationale": "Одно завершение по сроку конкретного Request",
+      "dependency": null
+    },
+    {
+      "name": "ux_completion_basis_3",
+      "table": "completion_basis",
+      "logical": "CompletionBasis",
+      "columns": [
+        "ei_duplicate_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": "ei_duplicate_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Одно немедленное закрытие ЕИ-дубля по ребру",
+      "rationale": "Одно немедленное закрытие ЕИ-дубля по ребру",
+      "dependency": null
+    },
+    {
+      "name": "ux_completion_basis_4",
+      "table": "completion_basis",
+      "logical": "CompletionBasis",
+      "columns": [
+        "mi_duplicate_id"
+      ],
+      "method": "btree",
+      "unique": true,
+      "predicate": "mi_duplicate_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Одно закрытие МИ-дубля по ребру",
+      "rationale": "Одно закрытие МИ-дубля по ребру",
+      "dependency": null
+    },
+    {
+      "name": "ix_incident_3",
+      "table": "incident",
+      "logical": "Incident",
+      "columns": [
+        "team_id",
+        "status_id",
+        "registered_at",
+        "id"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": null,
+      "origin": "explicit",
+      "scenarios": "Очередь команды и кандидаты очереди координаторов; происхождение возврата проверяется отдельно по Event",
+      "rationale": "Очередь команды и кандидаты очереди координаторов; происхождение возврата проверяется отдельно по Event",
+      "dependency": null
+    },
+    {
+      "name": "ix_incident_4",
+      "table": "incident",
+      "logical": "Incident",
+      "columns": [
+        "assignee_id",
+        "status_id",
+        "registered_at"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": null,
+      "origin": "explicit",
+      "scenarios": "Назначенные инженеру, проверка незавершённых назначений",
+      "rationale": "Назначенные инженеру, проверка незавершённых назначений",
+      "dependency": null
+    },
+    {
+      "name": "ix_incident_5",
+      "table": "incident",
+      "logical": "Incident",
+      "columns": [
+        "status_id",
+        "registered_at",
+        "id"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": null,
+      "origin": "explicit",
+      "scenarios": "Глобальные фильтры статуса и даты",
+      "rationale": "Глобальные фильтры статуса и даты",
+      "dependency": null
+    },
+    {
+      "name": "ix_incident_6",
+      "table": "incident",
+      "logical": "Incident",
+      "columns": [
+        "product_id",
+        "registered_at",
+        "id"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": null,
+      "origin": "explicit",
+      "scenarios": "Фильтр продукта и даты",
+      "rationale": "Фильтр продукта и даты",
+      "dependency": null
+    },
+    {
+      "name": "ix_incident_7",
+      "table": "incident",
+      "logical": "Incident",
+      "columns": [
+        "registered_at",
+        "id"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": null,
+      "origin": "explicit",
+      "scenarios": "Глобальный фильтр даты без статуса",
+      "rationale": "Глобальный фильтр даты без статуса",
+      "dependency": null
+    },
+    {
+      "name": "ix_single_incident_2",
+      "table": "single_incident",
+      "logical": "Ei",
+      "columns": [
+        "client_id",
+        "external_request_id"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": null,
+      "origin": "explicit",
+      "scenarios": "Поиск внешнего обращения без предположения уникальности",
+      "rationale": "Поиск внешнего обращения без предположения уникальности",
+      "dependency": null
+    },
+    {
+      "name": "ix_team_membership_4",
+      "table": "team_membership",
+      "logical": "Membership",
+      "columns": [
+        "team_id",
+        "user_id"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "ended_at IS NULL",
+      "origin": "explicit",
+      "scenarios": "Активный состав команды",
+      "rationale": "Активный состав команды",
+      "dependency": null
+    },
+    {
+      "name": "ix_ei_mass_link_3",
+      "table": "ei_mass_link",
+      "logical": "EiMass",
+      "columns": [
+        "mi_id",
+        "ei_id"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "ended_at IS NULL",
+      "origin": "explicit",
+      "scenarios": "Прямые ЕИ при завершении МИ",
+      "rationale": "Прямые ЕИ при завершении МИ",
+      "dependency": null
+    },
+    {
+      "name": "ix_mi_cause_link_3",
+      "table": "mi_cause_link",
+      "logical": "Cause",
+      "columns": [
+        "cause_id",
+        "effect_id"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "ended_at IS NULL",
+      "origin": "explicit",
+      "scenarios": "Все следствия причины",
+      "rationale": "Все следствия причины",
+      "dependency": null
+    },
+    {
+      "name": "ix_ei_duplicate_link_3",
+      "table": "ei_duplicate_link",
+      "logical": "EiDup",
+      "columns": [
+        "master_id",
+        "duplicate_id"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "ended_at IS NULL",
+      "origin": "explicit",
+      "scenarios": "Входящие дубли и запрет совмещения ролей",
+      "rationale": "Входящие дубли и запрет совмещения ролей",
+      "dependency": null
+    },
+    {
+      "name": "ix_mi_duplicate_link_3",
+      "table": "mi_duplicate_link",
+      "logical": "MiDup",
+      "columns": [
+        "master_id",
+        "duplicate_id"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "ended_at IS NULL",
+      "origin": "explicit",
+      "scenarios": "Каскад завершения дублей мастера",
+      "rationale": "Каскад завершения дублей мастера",
+      "dependency": null
+    },
+    {
+      "name": "ix_clarification_request_3",
+      "table": "clarification_request",
+      "logical": "Request",
+      "columns": [
+        "confirmed_at",
+        "incident_id"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "confirmed_at IS NOT NULL AND finished_at IS NULL",
+      "origin": "explicit",
+      "scenarios": "Истёкшее ожидание: confirmed_at <= T - 72 часа; now не входит в индекс",
+      "rationale": "Истёкшее ожидание: confirmed_at <= T - 72 часа; now не входит в индекс",
+      "dependency": null
+    },
+    {
+      "name": "ix_integration_message_3",
+      "table": "integration_message",
+      "logical": "Message",
+      "columns": [
+        "request_id",
+        "accepted_at",
+        "id"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "request_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Ответы по конкретному запросу и сравнение времени приёма",
+      "rationale": "Ответы по конкретному запросу и сравнение времени приёма",
+      "dependency": null
+    },
+    {
+      "name": "ix_integration_message_4",
+      "table": "integration_message",
+      "logical": "Message",
+      "columns": [
+        "processing_state",
+        "id"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": null,
+      "origin": "explicit",
+      "scenarios": "Выбор сообщений для безопасной повторной отправки",
+      "rationale": "Выбор сообщений для безопасной повторной отправки",
+      "dependency": null
+    },
+    {
+      "name": "ix_integration_message_5",
+      "table": "integration_message",
+      "logical": "Message",
+      "columns": [
+        "completion_id"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "completion_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Результаты конкретного завершения; не уникальный до О-03",
+      "rationale": "Результаты конкретного завершения; не уникальный до О-03",
+      "dependency": null
+    },
+    {
+      "name": "ix_admin_event_2",
+      "table": "admin_event",
+      "logical": "AdminEvent",
+      "columns": [
+        "occurred_at",
+        "id"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": null,
+      "origin": "explicit",
+      "scenarios": "Общий административный журнал",
+      "rationale": "Общий административный журнал",
+      "dependency": null
+    },
+    {
+      "name": "ix_admin_event_3",
+      "table": "admin_event",
+      "logical": "AdminEvent",
+      "columns": [
+        "actor_id",
+        "occurred_at"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": null,
+      "origin": "explicit",
+      "scenarios": "Аудит действий инициатора",
+      "rationale": "Аудит действий инициатора",
+      "dependency": null
+    },
+    {
+      "name": "ix_admin_event_4",
+      "table": "admin_event",
+      "logical": "AdminEvent",
+      "columns": [
+        "target_user_id",
+        "occurred_at"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "target_user_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Административная история конкретного объекта",
+      "rationale": "Административная история конкретного объекта",
+      "dependency": null
+    },
+    {
+      "name": "ix_admin_event_5",
+      "table": "admin_event",
+      "logical": "AdminEvent",
+      "columns": [
+        "target_team_id",
+        "occurred_at"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "target_team_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Административная история конкретного объекта",
+      "rationale": "Административная история конкретного объекта",
+      "dependency": null
+    },
+    {
+      "name": "ix_admin_event_6",
+      "table": "admin_event",
+      "logical": "AdminEvent",
+      "columns": [
+        "target_membership_id",
+        "occurred_at"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "target_membership_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Административная история конкретного объекта",
+      "rationale": "Административная история конкретного объекта",
+      "dependency": null
+    },
+    {
+      "name": "ix_admin_event_7",
+      "table": "admin_event",
+      "logical": "AdminEvent",
+      "columns": [
+        "target_product_id",
+        "occurred_at"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "target_product_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Административная история конкретного объекта",
+      "rationale": "Административная история конкретного объекта",
+      "dependency": null
+    },
+    {
+      "name": "ix_admin_event_8",
+      "table": "admin_event",
+      "logical": "AdminEvent",
+      "columns": [
+        "target_problem_id",
+        "occurred_at"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "target_problem_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Административная история конкретного объекта",
+      "rationale": "Административная история конкретного объекта",
+      "dependency": null
+    },
+    {
+      "name": "ix_admin_event_9",
+      "table": "admin_event",
+      "logical": "AdminEvent",
+      "columns": [
+        "target_urgency_id",
+        "occurred_at"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "target_urgency_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Административная история конкретного объекта",
+      "rationale": "Административная история конкретного объекта",
+      "dependency": null
+    },
+    {
+      "name": "ix_admin_event_10",
+      "table": "admin_event",
+      "logical": "AdminEvent",
+      "columns": [
+        "target_impact_id",
+        "occurred_at"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "target_impact_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Административная история конкретного объекта",
+      "rationale": "Административная история конкретного объекта",
+      "dependency": null
+    },
+    {
+      "name": "ix_admin_event_11",
+      "table": "admin_event",
+      "logical": "AdminEvent",
+      "columns": [
+        "target_ei_rule_id",
+        "occurred_at"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "target_ei_rule_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Административная история конкретного объекта",
+      "rationale": "Административная история конкретного объекта",
+      "dependency": null
+    },
+    {
+      "name": "ix_admin_event_12",
+      "table": "admin_event",
+      "logical": "AdminEvent",
+      "columns": [
+        "target_mi_rule_id",
+        "occurred_at"
+      ],
+      "method": "btree",
+      "unique": false,
+      "predicate": "target_mi_rule_id IS NOT NULL",
+      "origin": "explicit",
+      "scenarios": "Административная история конкретного объекта",
+      "rationale": "Административная история конкретного объекта",
+      "dependency": null
+    }
+  ],
+  "seed_data": [
+    {
+      "logical": "Status",
+      "table": "incident_status",
+      "code": "assigned",
+      "name": "Назначен",
+      "values": {}
+    },
+    {
+      "logical": "Status",
+      "table": "incident_status",
+      "code": "in_progress",
+      "name": "Выполняется",
+      "values": {}
+    },
+    {
+      "logical": "Status",
+      "table": "incident_status",
+      "code": "awaiting_clarification",
+      "name": "Ожидает уточнения",
+      "values": {}
+    },
+    {
+      "logical": "Status",
+      "table": "incident_status",
+      "code": "completed",
+      "name": "Завершён",
+      "values": {}
+    },
+    {
+      "logical": "Substatus",
+      "table": "completion_substatus",
+      "code": "permanent_solution",
+      "name": "Постоянное решение",
+      "values": {
+        "available_for_new": true
+      }
+    },
+    {
+      "logical": "Substatus",
+      "table": "completion_substatus",
+      "code": "workaround",
+      "name": "Обходное решение",
+      "values": {
+        "available_for_new": true
+      }
+    },
+    {
+      "logical": "Substatus",
+      "table": "completion_substatus",
+      "code": "not_confirmed",
+      "name": "Не подтверждено",
+      "values": {
+        "available_for_new": true
+      }
+    },
+    {
+      "logical": "Substatus",
+      "table": "completion_substatus",
+      "code": "insufficient_data",
+      "name": "Недостаточно данных",
+      "values": {
+        "available_for_new": true
+      }
+    },
+    {
+      "logical": "Substatus",
+      "table": "completion_substatus",
+      "code": "irrelevant",
+      "name": "Неактуально",
+      "values": {
+        "available_for_new": true
+      }
+    },
+    {
+      "logical": "Substatus",
+      "table": "completion_substatus",
+      "code": "ei_duplicate",
+      "name": "Закрыт как дубль",
+      "values": {
+        "available_for_new": true
+      }
+    },
+    {
+      "logical": "Substatus",
+      "table": "completion_substatus",
+      "code": "mi_duplicate",
+      "name": "Дубль",
+      "values": {
+        "available_for_new": true
+      }
+    },
+    {
+      "logical": "Substatus",
+      "table": "completion_substatus",
+      "code": "by_mass",
+      "name": "Закрыт по массовому инциденту",
+      "values": {
+        "available_for_new": true
+      }
+    },
+    {
+      "logical": "Substatus",
+      "table": "completion_substatus",
+      "code": "no_clarification_legacy",
+      "name": "Не получено уточнение",
+      "values": {
+        "available_for_new": false
+      }
+    },
+    {
+      "logical": "Reason",
+      "table": "completion_reason",
+      "code": "MANUAL",
+      "name": "Ручное завершение",
+      "values": {
+        "mode": "manual"
+      }
+    },
+    {
+      "logical": "Reason",
+      "table": "completion_reason",
+      "code": "CC_TIMEOUT",
+      "name": "Истёк срок уточнения КЦ",
+      "values": {
+        "mode": "automatic"
+      }
+    },
+    {
+      "logical": "Reason",
+      "table": "completion_reason",
+      "code": "EI_DUPLICATE",
+      "name": "Завершение ЕИ как дубля",
+      "values": {
+        "mode": "automatic"
+      }
+    },
+    {
+      "logical": "Reason",
+      "table": "completion_reason",
+      "code": "MI_DUPLICATE",
+      "name": "Завершение МИ как дубля",
+      "values": {
+        "mode": "automatic"
+      }
+    },
+    {
+      "logical": "Reason",
+      "table": "completion_reason",
+      "code": "BY_MASS",
+      "name": "Завершение ЕИ по МИ",
+      "values": {
+        "mode": "automatic"
+      }
+    },
+    {
+      "logical": "AllowedResult",
+      "table": "allowed_completion_result",
+      "code": "ei_MANUAL_permanent_solution",
+      "name": "ei / MANUAL / Постоянное решение",
+      "values": {
+        "incident_kind": "ei",
+        "reason_code": "MANUAL",
+        "substatus_code": "permanent_solution"
+      }
+    },
+    {
+      "logical": "AllowedResult",
+      "table": "allowed_completion_result",
+      "code": "ei_MANUAL_workaround",
+      "name": "ei / MANUAL / Обходное решение",
+      "values": {
+        "incident_kind": "ei",
+        "reason_code": "MANUAL",
+        "substatus_code": "workaround"
+      }
+    },
+    {
+      "logical": "AllowedResult",
+      "table": "allowed_completion_result",
+      "code": "ei_MANUAL_not_confirmed",
+      "name": "ei / MANUAL / Не подтверждено",
+      "values": {
+        "incident_kind": "ei",
+        "reason_code": "MANUAL",
+        "substatus_code": "not_confirmed"
+      }
+    },
+    {
+      "logical": "AllowedResult",
+      "table": "allowed_completion_result",
+      "code": "ei_MANUAL_insufficient_data",
+      "name": "ei / MANUAL / Недостаточно данных",
+      "values": {
+        "incident_kind": "ei",
+        "reason_code": "MANUAL",
+        "substatus_code": "insufficient_data"
+      }
+    },
+    {
+      "logical": "AllowedResult",
+      "table": "allowed_completion_result",
+      "code": "ei_MANUAL_irrelevant",
+      "name": "ei / MANUAL / Неактуально",
+      "values": {
+        "incident_kind": "ei",
+        "reason_code": "MANUAL",
+        "substatus_code": "irrelevant"
+      }
+    },
+    {
+      "logical": "AllowedResult",
+      "table": "allowed_completion_result",
+      "code": "mi_MANUAL_permanent_solution",
+      "name": "mi / MANUAL / Постоянное решение",
+      "values": {
+        "incident_kind": "mi",
+        "reason_code": "MANUAL",
+        "substatus_code": "permanent_solution"
+      }
+    },
+    {
+      "logical": "AllowedResult",
+      "table": "allowed_completion_result",
+      "code": "mi_MANUAL_workaround",
+      "name": "mi / MANUAL / Обходное решение",
+      "values": {
+        "incident_kind": "mi",
+        "reason_code": "MANUAL",
+        "substatus_code": "workaround"
+      }
+    },
+    {
+      "logical": "AllowedResult",
+      "table": "allowed_completion_result",
+      "code": "mi_MANUAL_not_confirmed",
+      "name": "mi / MANUAL / Не подтверждено",
+      "values": {
+        "incident_kind": "mi",
+        "reason_code": "MANUAL",
+        "substatus_code": "not_confirmed"
+      }
+    },
+    {
+      "logical": "AllowedResult",
+      "table": "allowed_completion_result",
+      "code": "mi_MANUAL_insufficient_data",
+      "name": "mi / MANUAL / Недостаточно данных",
+      "values": {
+        "incident_kind": "mi",
+        "reason_code": "MANUAL",
+        "substatus_code": "insufficient_data"
+      }
+    },
+    {
+      "logical": "AllowedResult",
+      "table": "allowed_completion_result",
+      "code": "mi_MANUAL_irrelevant",
+      "name": "mi / MANUAL / Неактуально",
+      "values": {
+        "incident_kind": "mi",
+        "reason_code": "MANUAL",
+        "substatus_code": "irrelevant"
+      }
+    },
+    {
+      "logical": "AllowedResult",
+      "table": "allowed_completion_result",
+      "code": "ei_CC_TIMEOUT",
+      "name": "ei / CC_TIMEOUT",
+      "values": {
+        "incident_kind": "ei",
+        "reason_code": "CC_TIMEOUT",
+        "substatus_code": "insufficient_data"
+      }
+    },
+    {
+      "logical": "AllowedResult",
+      "table": "allowed_completion_result",
+      "code": "ei_EI_DUPLICATE",
+      "name": "ei / EI_DUPLICATE",
+      "values": {
+        "incident_kind": "ei",
+        "reason_code": "EI_DUPLICATE",
+        "substatus_code": "ei_duplicate"
+      }
+    },
+    {
+      "logical": "AllowedResult",
+      "table": "allowed_completion_result",
+      "code": "mi_MI_DUPLICATE",
+      "name": "mi / MI_DUPLICATE",
+      "values": {
+        "incident_kind": "mi",
+        "reason_code": "MI_DUPLICATE",
+        "substatus_code": "mi_duplicate"
+      }
+    },
+    {
+      "logical": "AllowedResult",
+      "table": "allowed_completion_result",
+      "code": "ei_BY_MASS",
+      "name": "ei / BY_MASS",
+      "values": {
+        "incident_kind": "ei",
+        "reason_code": "BY_MASS",
+        "substatus_code": "by_mass"
+      }
+    },
+    {
+      "logical": "PeriodKind",
+      "table": "sla_period_kind",
+      "code": "counted",
+      "name": "Учёт",
+      "values": {
+        "counted": true
+      }
+    },
+    {
+      "logical": "PeriodKind",
+      "table": "sla_period_kind",
+      "code": "cc_wait",
+      "name": "Ожидание КЦ",
+      "values": {
+        "counted": false
+      }
+    },
+    {
+      "logical": "PeriodKind",
+      "table": "sla_period_kind",
+      "code": "mi_master_wait",
+      "name": "Ожидание мастера МИ",
+      "values": {
+        "counted": false
+      }
+    },
+    {
+      "logical": "PeriodKind",
+      "table": "sla_period_kind",
+      "code": "closed",
+      "name": "Завершённое состояние",
+      "values": {
+        "counted": false
+      }
+    },
+    {
+      "logical": "Impact",
+      "table": "impact_level",
+      "code": "highest",
+      "name": "Наивысшее",
+      "values": {
+        "sort_order": 1
+      }
+    },
+    {
+      "logical": "MiRule",
+      "table": "mi_sla_rule",
+      "code": "highest_v1",
+      "name": "Наивысшее",
+      "values": {
+        "impact_code": "highest",
+        "edition": 1,
+        "duration_seconds": 3600
+      }
+    },
+    {
+      "logical": "Impact",
+      "table": "impact_level",
+      "code": "high",
+      "name": "Высокое",
+      "values": {
+        "sort_order": 2
+      }
+    },
+    {
+      "logical": "MiRule",
+      "table": "mi_sla_rule",
+      "code": "high_v1",
+      "name": "Высокое",
+      "values": {
+        "impact_code": "high",
+        "edition": 1,
+        "duration_seconds": 21600
+      }
+    },
+    {
+      "logical": "Impact",
+      "table": "impact_level",
+      "code": "medium",
+      "name": "Среднее",
+      "values": {
+        "sort_order": 3
+      }
+    },
+    {
+      "logical": "MiRule",
+      "table": "mi_sla_rule",
+      "code": "medium_v1",
+      "name": "Среднее",
+      "values": {
+        "impact_code": "medium",
+        "edition": 1,
+        "duration_seconds": 86400
+      }
+    },
+    {
+      "logical": "Impact",
+      "table": "impact_level",
+      "code": "low",
+      "name": "Низкое",
+      "values": {
+        "sort_order": 4
+      }
+    },
+    {
+      "logical": "MiRule",
+      "table": "mi_sla_rule",
+      "code": "low_v1",
+      "name": "Низкое",
+      "values": {
+        "impact_code": "low",
+        "edition": 1,
+        "duration_seconds": 259200
+      }
+    },
+    {
+      "logical": "Product",
+      "table": "product",
+      "code": "website",
+      "name": "Сайт",
+      "values": {
+        "active": true
+      }
+    },
+    {
+      "logical": "Product",
+      "table": "product",
+      "code": "sim",
+      "name": "SIM",
+      "values": {
+        "active": true
+      }
+    },
+    {
+      "logical": "Product",
+      "table": "product",
+      "code": "esim",
+      "name": "eSIM",
+      "values": {
+        "active": true
+      }
+    },
+    {
+      "logical": "Product",
+      "table": "product",
+      "code": "number_porting",
+      "name": "Перенос номера",
+      "values": {
+        "active": true
+      }
+    },
+    {
+      "logical": "Problem",
+      "table": "problem_type",
+      "code": "unavailable",
+      "name": "Полная недоступность",
+      "values": {
+        "active": true
+      }
+    },
+    {
+      "logical": "EiRule",
+      "table": "ei_sla_rule",
+      "code": "website_unavailable_v1",
+      "name": "website / Полная недоступность",
+      "values": {
+        "product_code": "website",
+        "problem_code": "unavailable",
+        "edition": 1,
+        "duration_seconds": 7200
+      }
+    },
+    {
+      "logical": "Problem",
+      "table": "problem_type",
+      "code": "order_error",
+      "name": "Ошибка заказа",
+      "values": {
+        "active": true
+      }
+    },
+    {
+      "logical": "EiRule",
+      "table": "ei_sla_rule",
+      "code": "sim_order_error_v1",
+      "name": "sim / Ошибка заказа",
+      "values": {
+        "product_code": "sim",
+        "problem_code": "order_error",
+        "edition": 1,
+        "duration_seconds": 28800
+      }
+    },
+    {
+      "logical": "Problem",
+      "table": "problem_type",
+      "code": "esim_error",
+      "name": "Ошибка оформления",
+      "values": {
+        "active": true
+      }
+    },
+    {
+      "logical": "EiRule",
+      "table": "ei_sla_rule",
+      "code": "esim_esim_error_v1",
+      "name": "esim / Ошибка оформления",
+      "values": {
+        "product_code": "esim",
+        "problem_code": "esim_error",
+        "edition": 1,
+        "duration_seconds": 28800
+      }
+    },
+    {
+      "logical": "Problem",
+      "table": "problem_type",
+      "code": "porting_error",
+      "name": "Ошибка заявления",
+      "values": {
+        "active": true
+      }
+    },
+    {
+      "logical": "EiRule",
+      "table": "ei_sla_rule",
+      "code": "number_porting_porting_error_v1",
+      "name": "number_porting / Ошибка заявления",
+      "values": {
+        "product_code": "number_porting",
+        "problem_code": "porting_error",
+        "edition": 1,
+        "duration_seconds": 43200
+      }
+    },
+    {
+      "logical": "Problem",
+      "table": "problem_type",
+      "code": "incorrect_information",
+      "name": "Некорректная информация",
+      "values": {
+        "active": true
+      }
+    },
+    {
+      "logical": "EiRule",
+      "table": "ei_sla_rule",
+      "code": "website_incorrect_information_v1",
+      "name": "website / Некорректная информация",
+      "values": {
+        "product_code": "website",
+        "problem_code": "incorrect_information",
+        "edition": 1,
+        "duration_seconds": 86400
+      }
+    },
+    {
+      "logical": "Team",
+      "table": "support_team",
+      "code": "coordinators",
+      "name": "Координаторы",
+      "values": {
+        "purpose": "coordinators",
+        "active": true
+      }
+    },
+    {
+      "logical": "Actor",
+      "table": "action_actor",
+      "code": "system",
+      "name": "Система",
+      "values": {
+        "kind": "system",
+        "user_id": null,
+        "client_id": null
+      }
+    }
+  ],
+  "tables": [
+    {
+      "logical": "User",
+      "name": "app_user",
+      "columns": [
+        {
+          "logical": "User.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "User.identity_source",
+          "name": "identity_source",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "код"
+        },
+        {
+          "logical": "User.external_subject",
+          "name": "external_subject",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "строка"
+        },
+        {
+          "logical": "User.login",
+          "name": "login",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "строка"
+        },
+        {
+          "logical": "User.display_name",
+          "name": "display_name",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "строка"
+        },
+        {
+          "logical": "User.access_category",
+          "name": "access_category",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": [
+            "engineer",
+            "administrator"
+          ],
+          "russian_domain": "инженер / администратор"
+        },
+        {
+          "logical": "User.is_senior",
+          "name": "is_senior",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "логическое"
+        },
+        {
+          "logical": "User.active",
+          "name": "active",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "логическое"
+        }
+      ],
+      "pk": {
+        "name": "pk_app_user",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_app_user_1",
+          "columns": [
+            "identity_source",
+            "external_subject"
+          ],
+          "dependency": null,
+          "deferrable": false
+        },
+        {
+          "name": "uq_app_user_2",
+          "columns": [
+            "identity_source",
+            "login"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [],
+      "checks": []
+    },
+    {
+      "logical": "Team",
+      "name": "support_team",
+      "columns": [
+        {
+          "logical": "Team.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Team.code",
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "код"
+        },
+        {
+          "logical": "Team.name",
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "строка"
+        },
+        {
+          "logical": "Team.purpose",
+          "name": "purpose",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": [
+            "support",
+            "coordinators"
+          ],
+          "russian_domain": "поддержка / координаторы"
+        },
+        {
+          "logical": "Team.active",
+          "name": "active",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "логическое"
+        }
+      ],
+      "pk": {
+        "name": "pk_support_team",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_support_team_1",
+          "columns": [
+            "code"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [],
+      "checks": []
+    },
+    {
+      "logical": "Membership",
+      "name": "team_membership",
+      "columns": [
+        {
+          "logical": "Membership.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Membership.user_id",
+          "name": "user_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Membership.team_id",
+          "name": "team_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Membership.started_at",
+          "name": "started_at",
+          "type": "timestamptz(6)",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "Membership.ended_at",
+          "name": "ended_at",
+          "type": "timestamptz(6)",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        }
+      ],
+      "pk": {
+        "name": "pk_team_membership",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_team_membership_1",
+          "columns": [
+            "user_id",
+            "team_id",
+            "started_at"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_team_membership_user_id",
+          "column": "user_id",
+          "target_table": "app_user",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_team_membership_team_id",
+          "column": "team_id",
+          "target_table": "support_team",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_team_membership_ended_at",
+          "rule": "ended_at IS NULL OR ended_at >= started_at"
+        }
+      ]
+    },
+    {
+      "logical": "Client",
+      "name": "integration_client",
+      "columns": [
+        {
+          "logical": "Client.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Client.code",
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "код"
+        },
+        {
+          "logical": "Client.name",
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "строка"
+        },
+        {
+          "logical": "Client.active",
+          "name": "active",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "логическое"
+        },
+        {
+          "logical": "Client.credential_reference",
+          "name": "credential_reference",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка на конфигурацию секрета"
+        }
+      ],
+      "pk": {
+        "name": "pk_integration_client",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_integration_client_1",
+          "columns": [
+            "code"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [],
+      "checks": []
+    },
+    {
+      "logical": "Actor",
+      "name": "action_actor",
+      "columns": [
+        {
+          "logical": "Actor.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Actor.kind",
+          "name": "kind",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": [
+            "user",
+            "integration",
+            "system"
+          ],
+          "russian_domain": "пользователь / интеграция / система"
+        },
+        {
+          "logical": "Actor.user_id",
+          "name": "user_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Actor.client_id",
+          "name": "client_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        }
+      ],
+      "pk": {
+        "name": "pk_action_actor",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [],
+      "foreign_keys": [
+        {
+          "name": "fk_action_actor_user_id",
+          "column": "user_id",
+          "target_table": "app_user",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_action_actor_client_id",
+          "column": "client_id",
+          "target_table": "integration_client",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_action_actor_rule_1",
+          "rule": "user: user_id NOT NULL AND client_id NULL; integration: client_id NOT NULL AND user_id NULL; system: обе NULL"
+        }
+      ]
+    },
+    {
+      "logical": "Product",
+      "name": "product",
+      "columns": [
+        {
+          "logical": "Product.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Product.code",
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "код"
+        },
+        {
+          "logical": "Product.name",
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "строка"
+        },
+        {
+          "logical": "Product.active",
+          "name": "active",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "логическое"
+        }
+      ],
+      "pk": {
+        "name": "pk_product",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_product_1",
+          "columns": [
+            "code"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [],
+      "checks": []
+    },
+    {
+      "logical": "Problem",
+      "name": "problem_type",
+      "columns": [
+        {
+          "logical": "Problem.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Problem.code",
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "код"
+        },
+        {
+          "logical": "Problem.name",
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "строка"
+        },
+        {
+          "logical": "Problem.active",
+          "name": "active",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "логическое"
+        }
+      ],
+      "pk": {
+        "name": "pk_problem_type",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_problem_type_1",
+          "columns": [
+            "code"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [],
+      "checks": []
+    },
+    {
+      "logical": "Urgency",
+      "name": "urgency_level",
+      "columns": [
+        {
+          "logical": "Urgency.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Urgency.code",
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "код"
+        },
+        {
+          "logical": "Urgency.name",
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "строка"
+        },
+        {
+          "logical": "Urgency.sort_order",
+          "name": "sort_order",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "порядковое значение"
+        }
+      ],
+      "pk": {
+        "name": "pk_urgency_level",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_urgency_level_1",
+          "columns": [
+            "code"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [],
+      "checks": []
+    },
+    {
+      "logical": "Impact",
+      "name": "impact_level",
+      "columns": [
+        {
+          "logical": "Impact.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Impact.code",
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "код"
+        },
+        {
+          "logical": "Impact.name",
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "строка"
+        },
+        {
+          "logical": "Impact.sort_order",
+          "name": "sort_order",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "порядковое значение"
+        }
+      ],
+      "pk": {
+        "name": "pk_impact_level",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_impact_level_1",
+          "columns": [
+            "code"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [],
+      "checks": []
+    },
+    {
+      "logical": "Status",
+      "name": "incident_status",
+      "columns": [
+        {
+          "logical": "Status.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Status.code",
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "код"
+        },
+        {
+          "logical": "Status.name",
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "строка"
+        }
+      ],
+      "pk": {
+        "name": "pk_incident_status",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_incident_status_1",
+          "columns": [
+            "code"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [],
+      "checks": []
+    },
+    {
+      "logical": "Substatus",
+      "name": "completion_substatus",
+      "columns": [
+        {
+          "logical": "Substatus.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Substatus.code",
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "код"
+        },
+        {
+          "logical": "Substatus.name",
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "строка"
+        },
+        {
+          "logical": "Substatus.available_for_new",
+          "name": "available_for_new",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "логическое"
+        }
+      ],
+      "pk": {
+        "name": "pk_completion_substatus",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_completion_substatus_1",
+          "columns": [
+            "code"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [],
+      "checks": []
+    },
+    {
+      "logical": "Reason",
+      "name": "completion_reason",
+      "columns": [
+        {
+          "logical": "Reason.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Reason.code",
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "код"
+        },
+        {
+          "logical": "Reason.name",
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "строка"
+        },
+        {
+          "logical": "Reason.mode",
+          "name": "mode",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": [
+            "manual",
+            "automatic"
+          ],
+          "russian_domain": "ручное / автоматическое"
+        }
+      ],
+      "pk": {
+        "name": "pk_completion_reason",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_completion_reason_1",
+          "columns": [
+            "code"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [],
+      "checks": []
+    },
+    {
+      "logical": "AllowedResult",
+      "name": "allowed_completion_result",
+      "columns": [
+        {
+          "logical": "AllowedResult.incident_kind",
+          "name": "incident_kind",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": [
+            "ei",
+            "mi"
+          ],
+          "russian_domain": "ЕИ / МИ"
+        },
+        {
+          "logical": "AllowedResult.reason_id",
+          "name": "reason_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "AllowedResult.substatus_id",
+          "name": "substatus_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        }
+      ],
+      "pk": {
+        "name": "pk_allowed_completion_result",
+        "columns": [
+          "incident_kind",
+          "reason_id",
+          "substatus_id"
+        ]
+      },
+      "unique": [],
+      "foreign_keys": [
+        {
+          "name": "fk_allowed_completion_result_reason_id",
+          "column": "reason_id",
+          "target_table": "completion_reason",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_allowed_completion_result_substatus_id",
+          "column": "substatus_id",
+          "target_table": "completion_substatus",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": []
+    },
+    {
+      "logical": "PeriodKind",
+      "name": "sla_period_kind",
+      "columns": [
+        {
+          "logical": "PeriodKind.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "PeriodKind.code",
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "код"
+        },
+        {
+          "logical": "PeriodKind.name",
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "строка"
+        },
+        {
+          "logical": "PeriodKind.counted",
+          "name": "counted",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "логическое"
+        }
+      ],
+      "pk": {
+        "name": "pk_sla_period_kind",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_sla_period_kind_1",
+          "columns": [
+            "code"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [],
+      "checks": []
+    },
+    {
+      "logical": "EiRule",
+      "name": "ei_sla_rule",
+      "columns": [
+        {
+          "logical": "EiRule.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "EiRule.product_id",
+          "name": "product_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "EiRule.problem_id",
+          "name": "problem_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "EiRule.edition",
+          "name": "edition",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "обозначение редакции"
+        },
+        {
+          "logical": "EiRule.duration",
+          "name": "duration_seconds",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "положительная длительность"
+        }
+      ],
+      "pk": {
+        "name": "pk_ei_sla_rule",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_ei_sla_rule_1",
+          "columns": [
+            "product_id",
+            "problem_id",
+            "edition"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_ei_sla_rule_product_id",
+          "column": "product_id",
+          "target_table": "product",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_ei_sla_rule_problem_id",
+          "column": "problem_id",
+          "target_table": "problem_type",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": []
+    },
+    {
+      "logical": "MiRule",
+      "name": "mi_sla_rule",
+      "columns": [
+        {
+          "logical": "MiRule.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "MiRule.impact_id",
+          "name": "impact_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "MiRule.edition",
+          "name": "edition",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "обозначение редакции"
+        },
+        {
+          "logical": "MiRule.duration",
+          "name": "duration_seconds",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "положительная длительность"
+        }
+      ],
+      "pk": {
+        "name": "pk_mi_sla_rule",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_mi_sla_rule_1",
+          "columns": [
+            "impact_id",
+            "edition"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_mi_sla_rule_impact_id",
+          "column": "impact_id",
+          "target_table": "impact_level",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": []
+    },
+    {
+      "logical": "Incident",
+      "name": "incident",
+      "columns": [
+        {
+          "logical": "Incident.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Incident.number",
+          "name": "number",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "строка"
+        },
+        {
+          "logical": "Incident.kind",
+          "name": "kind",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": [
+            "ei",
+            "mi"
+          ],
+          "russian_domain": "ЕИ / МИ"
+        },
+        {
+          "logical": "Incident.summary",
+          "name": "summary",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "непустая строка"
+        },
+        {
+          "logical": "Incident.description",
+          "name": "description",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "непустой текст"
+        },
+        {
+          "logical": "Incident.registered_at",
+          "name": "registered_at",
+          "type": "timestamptz(6)",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "Incident.product_id",
+          "name": "product_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Incident.team_id",
+          "name": "team_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Incident.assignee_id",
+          "name": "assignee_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Incident.status_id",
+          "name": "status_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Incident.urgency_id",
+          "name": "urgency_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        }
+      ],
+      "pk": {
+        "name": "pk_incident",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_incident_1",
+          "columns": [
+            "number"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_incident_product_id",
+          "column": "product_id",
+          "target_table": "product",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_team_id",
+          "column": "team_id",
+          "target_table": "support_team",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_assignee_id",
+          "column": "assignee_id",
+          "target_table": "app_user",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_status_id",
+          "column": "status_id",
+          "target_table": "incident_status",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_urgency_id",
+          "column": "urgency_id",
+          "target_table": "urgency_level",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_incident_rule_1",
+          "rule": "kind=ei: number соответствует ^INC[0-9]{12}$; kind=mi: ^MI[0-9]{12}$; числовая часть 000000000001..999999999999; UPDATE номера запрещён guard-триггером"
+        },
+        {
+          "name": "ck_incident_rule_2",
+          "rule": "kind=mi требует summary с не-пробельным символом; kind=ei требует urgency_id NOT NULL"
+        }
+      ]
+    },
+    {
+      "logical": "Ei",
+      "name": "single_incident",
+      "columns": [
+        {
+          "logical": "Ei.incident_id",
+          "name": "incident_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Ei.problem_id",
+          "name": "problem_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Ei.impact_id",
+          "name": "impact_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Ei.client_id",
+          "name": "client_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Ei.external_request_id",
+          "name": "external_request_id",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "строка"
+        },
+        {
+          "logical": "Ei.operation_context",
+          "name": "operation_context",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "текст"
+        }
+      ],
+      "pk": {
+        "name": "pk_single_incident",
+        "columns": [
+          "incident_id"
+        ]
+      },
+      "unique": [],
+      "foreign_keys": [
+        {
+          "name": "fk_single_incident_incident_id",
+          "column": "incident_id",
+          "target_table": "incident",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_single_incident_problem_id",
+          "column": "problem_id",
+          "target_table": "problem_type",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_single_incident_impact_id",
+          "column": "impact_id",
+          "target_table": "impact_level",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_single_incident_client_id",
+          "column": "client_id",
+          "target_table": "integration_client",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": []
+    },
+    {
+      "logical": "Mi",
+      "name": "mass_incident",
+      "columns": [
+        {
+          "logical": "Mi.incident_id",
+          "name": "incident_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Mi.product_ownership",
+          "name": "product_ownership",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": [
+            "own",
+            "supplier"
+          ],
+          "russian_domain": "свой / поставщика"
+        },
+        {
+          "logical": "Mi.started_at",
+          "name": "started_at",
+          "type": "timestamptz(6)",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "Mi.affects_consumers",
+          "name": "affects_consumers",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "логическое"
+        },
+        {
+          "logical": "Mi.affects_sales",
+          "name": "affects_sales",
+          "type": "boolean",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "логическое"
+        }
+      ],
+      "pk": {
+        "name": "pk_mass_incident",
+        "columns": [
+          "incident_id"
+        ]
+      },
+      "unique": [],
+      "foreign_keys": [
+        {
+          "name": "fk_mass_incident_incident_id",
+          "column": "incident_id",
+          "target_table": "incident",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": []
+    },
+    {
+      "logical": "EiSelection",
+      "name": "ei_sla_assignment",
+      "columns": [
+        {
+          "logical": "EiSelection.incident_id",
+          "name": "incident_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "EiSelection.rule_id",
+          "name": "rule_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        }
+      ],
+      "pk": {
+        "name": "pk_ei_sla_assignment",
+        "columns": [
+          "incident_id"
+        ]
+      },
+      "unique": [],
+      "foreign_keys": [
+        {
+          "name": "fk_ei_sla_assignment_incident_id",
+          "column": "incident_id",
+          "target_table": "single_incident",
+          "target_column": "incident_id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_ei_sla_assignment_rule_id",
+          "column": "rule_id",
+          "target_table": "ei_sla_rule",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": []
+    },
+    {
+      "logical": "MiSelection",
+      "name": "mi_sla_assignment",
+      "columns": [
+        {
+          "logical": "MiSelection.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "MiSelection.incident_id",
+          "name": "incident_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "MiSelection.sequence",
+          "name": "sequence",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "порядковый номер"
+        },
+        {
+          "logical": "MiSelection.rule_id",
+          "name": "rule_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "MiSelection.started_at",
+          "name": "started_at",
+          "type": "timestamptz(6)",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "MiSelection.ended_at",
+          "name": "ended_at",
+          "type": "timestamptz(6)",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "MiSelection.actor_id",
+          "name": "actor_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        }
+      ],
+      "pk": {
+        "name": "pk_mi_sla_assignment",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_mi_sla_assignment_1",
+          "columns": [
+            "incident_id",
+            "sequence"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_mi_sla_assignment_incident_id",
+          "column": "incident_id",
+          "target_table": "mass_incident",
+          "target_column": "incident_id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_mi_sla_assignment_rule_id",
+          "column": "rule_id",
+          "target_table": "mi_sla_rule",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_mi_sla_assignment_actor_id",
+          "column": "actor_id",
+          "target_table": "action_actor",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_mi_sla_assignment_ended_at",
+          "rule": "ended_at IS NULL OR ended_at >= started_at"
+        }
+      ]
+    },
+    {
+      "logical": "EiMass",
+      "name": "ei_mass_link",
+      "columns": [
+        {
+          "logical": "EiMass.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "EiMass.ei_id",
+          "name": "ei_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "EiMass.mi_id",
+          "name": "mi_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "EiMass.created_by",
+          "name": "created_by",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "EiMass.created_at",
+          "name": "created_at",
+          "type": "timestamptz(6)",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "EiMass.ended_at",
+          "name": "ended_at",
+          "type": "timestamptz(6)",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        }
+      ],
+      "pk": {
+        "name": "pk_ei_mass_link",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [],
+      "foreign_keys": [
+        {
+          "name": "fk_ei_mass_link_ei_id",
+          "column": "ei_id",
+          "target_table": "single_incident",
+          "target_column": "incident_id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_ei_mass_link_mi_id",
+          "column": "mi_id",
+          "target_table": "mass_incident",
+          "target_column": "incident_id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_ei_mass_link_created_by",
+          "column": "created_by",
+          "target_table": "action_actor",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_ei_mass_link_ended_at",
+          "rule": "ended_at IS NULL OR ended_at >= created_at"
+        }
+      ]
+    },
+    {
+      "logical": "Cause",
+      "name": "mi_cause_link",
+      "columns": [
+        {
+          "logical": "Cause.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Cause.effect_id",
+          "name": "effect_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Cause.cause_id",
+          "name": "cause_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Cause.created_by",
+          "name": "created_by",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Cause.created_at",
+          "name": "created_at",
+          "type": "timestamptz(6)",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "Cause.ended_at",
+          "name": "ended_at",
+          "type": "timestamptz(6)",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        }
+      ],
+      "pk": {
+        "name": "pk_mi_cause_link",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [],
+      "foreign_keys": [
+        {
+          "name": "fk_mi_cause_link_effect_id",
+          "column": "effect_id",
+          "target_table": "mass_incident",
+          "target_column": "incident_id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_mi_cause_link_cause_id",
+          "column": "cause_id",
+          "target_table": "mass_incident",
+          "target_column": "incident_id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_mi_cause_link_created_by",
+          "column": "created_by",
+          "target_table": "action_actor",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_mi_cause_link_ended_at",
+          "rule": "ended_at IS NULL OR ended_at >= created_at"
+        },
+        {
+          "name": "ck_mi_cause_link_rule_1",
+          "rule": "effect_id <> cause_id"
+        }
+      ]
+    },
+    {
+      "logical": "EiDup",
+      "name": "ei_duplicate_link",
+      "columns": [
+        {
+          "logical": "EiDup.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "EiDup.duplicate_id",
+          "name": "duplicate_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "EiDup.master_id",
+          "name": "master_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "EiDup.created_by",
+          "name": "created_by",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "EiDup.created_at",
+          "name": "created_at",
+          "type": "timestamptz(6)",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "EiDup.ended_at",
+          "name": "ended_at",
+          "type": "timestamptz(6)",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        }
+      ],
+      "pk": {
+        "name": "pk_ei_duplicate_link",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [],
+      "foreign_keys": [
+        {
+          "name": "fk_ei_duplicate_link_duplicate_id",
+          "column": "duplicate_id",
+          "target_table": "single_incident",
+          "target_column": "incident_id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_ei_duplicate_link_master_id",
+          "column": "master_id",
+          "target_table": "single_incident",
+          "target_column": "incident_id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_ei_duplicate_link_created_by",
+          "column": "created_by",
+          "target_table": "action_actor",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_ei_duplicate_link_ended_at",
+          "rule": "ended_at IS NULL OR ended_at >= created_at"
+        },
+        {
+          "name": "ck_ei_duplicate_link_rule_1",
+          "rule": "duplicate_id <> master_id"
+        }
+      ]
+    },
+    {
+      "logical": "MiDup",
+      "name": "mi_duplicate_link",
+      "columns": [
+        {
+          "logical": "MiDup.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "MiDup.duplicate_id",
+          "name": "duplicate_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "MiDup.master_id",
+          "name": "master_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "MiDup.created_by",
+          "name": "created_by",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "MiDup.created_at",
+          "name": "created_at",
+          "type": "timestamptz(6)",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "MiDup.ended_at",
+          "name": "ended_at",
+          "type": "timestamptz(6)",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        }
+      ],
+      "pk": {
+        "name": "pk_mi_duplicate_link",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [],
+      "foreign_keys": [
+        {
+          "name": "fk_mi_duplicate_link_duplicate_id",
+          "column": "duplicate_id",
+          "target_table": "mass_incident",
+          "target_column": "incident_id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_mi_duplicate_link_master_id",
+          "column": "master_id",
+          "target_table": "mass_incident",
+          "target_column": "incident_id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_mi_duplicate_link_created_by",
+          "column": "created_by",
+          "target_table": "action_actor",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_mi_duplicate_link_ended_at",
+          "rule": "ended_at IS NULL OR ended_at >= created_at"
+        },
+        {
+          "name": "ck_mi_duplicate_link_rule_1",
+          "rule": "duplicate_id <> master_id"
+        }
+      ]
+    },
+    {
+      "logical": "Request",
+      "name": "clarification_request",
+      "columns": [
+        {
+          "logical": "Request.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Request.incident_id",
+          "name": "incident_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Request.author_id",
+          "name": "author_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Request.created_at",
+          "name": "created_at",
+          "type": "timestamptz(6)",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "Request.text",
+          "name": "text",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "непустой текст"
+        },
+        {
+          "logical": "Request.confirmed_at",
+          "name": "confirmed_at",
+          "type": "timestamptz(6)",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "Request.finished_at",
+          "name": "finished_at",
+          "type": "timestamptz(6)",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "Request.finish_reason",
+          "name": "finish_reason",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": [
+            "timely_reply",
+            "manual_stop",
+            "timeout_completion",
+            "other_completion"
+          ],
+          "russian_domain": "timely_reply / manual_stop / timeout_completion / other_completion"
+        }
+      ],
+      "pk": {
+        "name": "pk_clarification_request",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [],
+      "foreign_keys": [
+        {
+          "name": "fk_clarification_request_incident_id",
+          "column": "incident_id",
+          "target_table": "single_incident",
+          "target_column": "incident_id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_clarification_request_author_id",
+          "column": "author_id",
+          "target_table": "app_user",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_clarification_request_rule_1",
+          "rule": "finished_at и finish_reason одновременно NULL либо NOT NULL"
+        },
+        {
+          "name": "ck_clarification_request_rule_2",
+          "rule": "confirmed_at NULL либо confirmed_at >= created_at"
+        },
+        {
+          "name": "ck_clarification_request_rule_3",
+          "rule": "finished_at NULL либо confirmed_at NULL либо finished_at >= confirmed_at"
+        }
+      ]
+    },
+    {
+      "logical": "Completion",
+      "name": "incident_completion",
+      "columns": [
+        {
+          "logical": "Completion.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Completion.incident_id",
+          "name": "incident_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Completion.ordinal",
+          "name": "ordinal",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "порядковый номер"
+        },
+        {
+          "logical": "Completion.substatus_id",
+          "name": "substatus_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Completion.reason_id",
+          "name": "reason_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Completion.actor_id",
+          "name": "actor_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Completion.completed_at",
+          "name": "completed_at",
+          "type": "timestamptz(6)",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "Completion.solution",
+          "name": "solution",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "непустой текст"
+        }
+      ],
+      "pk": {
+        "name": "pk_incident_completion",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_incident_completion_1",
+          "columns": [
+            "incident_id",
+            "ordinal"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_incident_completion_incident_id",
+          "column": "incident_id",
+          "target_table": "incident",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_completion_substatus_id",
+          "column": "substatus_id",
+          "target_table": "completion_substatus",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_completion_reason_id",
+          "column": "reason_id",
+          "target_table": "completion_reason",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_completion_actor_id",
+          "column": "actor_id",
+          "target_table": "action_actor",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": []
+    },
+    {
+      "logical": "CompletionBasis",
+      "name": "completion_basis",
+      "columns": [
+        {
+          "logical": "CompletionBasis.completion_id",
+          "name": "completion_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "CompletionBasis.request_id",
+          "name": "request_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "CompletionBasis.ei_mass_id",
+          "name": "ei_mass_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "CompletionBasis.ei_duplicate_id",
+          "name": "ei_duplicate_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "CompletionBasis.mi_duplicate_id",
+          "name": "mi_duplicate_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "CompletionBasis.source_completion_id",
+          "name": "source_completion_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        }
+      ],
+      "pk": {
+        "name": "pk_completion_basis",
+        "columns": [
+          "completion_id"
+        ]
+      },
+      "unique": [],
+      "foreign_keys": [
+        {
+          "name": "fk_completion_basis_completion_id",
+          "column": "completion_id",
+          "target_table": "incident_completion",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_completion_basis_request_id",
+          "column": "request_id",
+          "target_table": "clarification_request",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_completion_basis_ei_mass_id",
+          "column": "ei_mass_id",
+          "target_table": "ei_mass_link",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_completion_basis_ei_duplicate_id",
+          "column": "ei_duplicate_id",
+          "target_table": "ei_duplicate_link",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_completion_basis_mi_duplicate_id",
+          "column": "mi_duplicate_id",
+          "target_table": "mi_duplicate_link",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_completion_basis_source_completion_id",
+          "column": "source_completion_id",
+          "target_table": "incident_completion",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_completion_basis_rule_1",
+          "rule": "num_nonnulls(request_id,ei_mass_id,ei_duplicate_id,mi_duplicate_id)=1; source_completion_id дополнителен и проверяется по основанию"
+        }
+      ]
+    },
+    {
+      "logical": "Reopen",
+      "name": "incident_reopen",
+      "columns": [
+        {
+          "logical": "Reopen.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Reopen.completion_id",
+          "name": "completion_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Reopen.actor_id",
+          "name": "actor_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Reopen.reopened_at",
+          "name": "reopened_at",
+          "type": "timestamptz(6)",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "Reopen.mode",
+          "name": "mode",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": [
+            "late_cc_reply",
+            "cause_return"
+          ],
+          "russian_domain": "поздний ответ КЦ / возврат причины"
+        },
+        {
+          "logical": "Reopen.message_id",
+          "name": "message_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Reopen.cause_link_id",
+          "name": "cause_link_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Reopen.comment",
+          "name": "comment",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "непустой текст"
+        }
+      ],
+      "pk": {
+        "name": "pk_incident_reopen",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_incident_reopen_1",
+          "columns": [
+            "completion_id"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_incident_reopen_completion_id",
+          "column": "completion_id",
+          "target_table": "incident_completion",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_reopen_actor_id",
+          "column": "actor_id",
+          "target_table": "action_actor",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_reopen_message_id",
+          "column": "message_id",
+          "target_table": "integration_message",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_reopen_cause_link_id",
+          "column": "cause_link_id",
+          "target_table": "mi_cause_link",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_incident_reopen_rule_1",
+          "rule": "late_cc_reply: message_id NOT NULL, cause_link_id NULL, comment NULL; cause_return: cause_link_id NOT NULL, message_id NULL, comment содержит не-пробельный символ. Дополнение координаторской ветви требует О-01."
+        }
+      ]
+    },
+    {
+      "logical": "SlaPeriod",
+      "name": "sla_period",
+      "columns": [
+        {
+          "logical": "SlaPeriod.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "SlaPeriod.incident_id",
+          "name": "incident_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "SlaPeriod.sequence",
+          "name": "sequence",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "порядковый номер"
+        },
+        {
+          "logical": "SlaPeriod.kind_id",
+          "name": "kind_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "SlaPeriod.started_at",
+          "name": "started_at",
+          "type": "timestamptz(6)",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "SlaPeriod.ended_at",
+          "name": "ended_at",
+          "type": "timestamptz(6)",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        }
+      ],
+      "pk": {
+        "name": "pk_sla_period",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_sla_period_1",
+          "columns": [
+            "incident_id",
+            "sequence"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_sla_period_incident_id",
+          "column": "incident_id",
+          "target_table": "incident",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_sla_period_kind_id",
+          "column": "kind_id",
+          "target_table": "sla_period_kind",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_sla_period_ended_at",
+          "rule": "ended_at IS NULL OR ended_at >= started_at"
+        }
+      ]
+    },
+    {
+      "logical": "SlaPeriodBasis",
+      "name": "sla_period_basis",
+      "columns": [
+        {
+          "logical": "SlaPeriodBasis.period_id",
+          "name": "period_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "SlaPeriodBasis.request_id",
+          "name": "request_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "SlaPeriodBasis.mi_duplicate_id",
+          "name": "mi_duplicate_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "SlaPeriodBasis.completion_id",
+          "name": "completion_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        }
+      ],
+      "pk": {
+        "name": "pk_sla_period_basis",
+        "columns": [
+          "period_id"
+        ]
+      },
+      "unique": [],
+      "foreign_keys": [
+        {
+          "name": "fk_sla_period_basis_period_id",
+          "column": "period_id",
+          "target_table": "sla_period",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_sla_period_basis_request_id",
+          "column": "request_id",
+          "target_table": "clarification_request",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_sla_period_basis_mi_duplicate_id",
+          "column": "mi_duplicate_id",
+          "target_table": "mi_duplicate_link",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_sla_period_basis_completion_id",
+          "column": "completion_id",
+          "target_table": "incident_completion",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_sla_period_basis_rule_1",
+          "rule": "num_nonnulls(request_id,mi_duplicate_id,completion_id)=1"
+        }
+      ]
+    },
+    {
+      "logical": "Message",
+      "name": "integration_message",
+      "columns": [
+        {
+          "logical": "Message.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Message.client_id",
+          "name": "client_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Message.external_id",
+          "name": "external_id",
+          "type": "varchar(255)",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "строка"
+        },
+        {
+          "logical": "Message.direction",
+          "name": "direction",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": [
+            "inbound",
+            "outbound"
+          ],
+          "russian_domain": "вход / выход"
+        },
+        {
+          "logical": "Message.kind",
+          "name": "kind",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": [
+            "registration",
+            "reply",
+            "request",
+            "result"
+          ],
+          "russian_domain": "регистрация / ответ / запрос / результат"
+        },
+        {
+          "logical": "Message.payload",
+          "name": "payload",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "транспортное содержимое"
+        },
+        {
+          "logical": "Message.accepted_at",
+          "name": "accepted_at",
+          "type": "timestamptz(6)",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "Message.registered_ei_id",
+          "name": "registered_ei_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Message.request_id",
+          "name": "request_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Message.completion_id",
+          "name": "completion_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Message.processing_state",
+          "name": "processing_state",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "технический код"
+        },
+        {
+          "logical": "Message.saved_response",
+          "name": "saved_response",
+          "type": "jsonb",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "результат протокола"
+        }
+      ],
+      "pk": {
+        "name": "pk_integration_message",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_integration_message_1",
+          "columns": [
+            "client_id",
+            "direction",
+            "external_id"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_integration_message_client_id",
+          "column": "client_id",
+          "target_table": "integration_client",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_integration_message_registered_ei_id",
+          "column": "registered_ei_id",
+          "target_table": "single_incident",
+          "target_column": "incident_id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_integration_message_request_id",
+          "column": "request_id",
+          "target_table": "clarification_request",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_integration_message_completion_id",
+          "column": "completion_id",
+          "target_table": "incident_completion",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_integration_message_rule_1",
+          "rule": "num_nonnulls(registered_ei_id,request_id,completion_id)<=1; обязательная правильная цель зависит от стадии обработки и проверяется межтаблично"
+        }
+      ]
+    },
+    {
+      "logical": "Attempt",
+      "name": "delivery_attempt",
+      "columns": [
+        {
+          "logical": "Attempt.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Attempt.message_id",
+          "name": "message_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Attempt.ordinal",
+          "name": "ordinal",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "порядковый номер"
+        },
+        {
+          "logical": "Attempt.started_at",
+          "name": "started_at",
+          "type": "timestamptz(6)",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "Attempt.finished_at",
+          "name": "finished_at",
+          "type": "timestamptz(6)",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "Attempt.outcome",
+          "name": "outcome",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": [
+            "success",
+            "failure",
+            "uncertain",
+            "retry",
+            "conflict"
+          ],
+          "russian_domain": "успех / неуспех / неопределённость / повтор / конфликт"
+        },
+        {
+          "logical": "Attempt.confirmation",
+          "name": "confirmation",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "сведения подтверждения"
+        },
+        {
+          "logical": "Attempt.error",
+          "name": "error",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "без секретов"
+        }
+      ],
+      "pk": {
+        "name": "pk_delivery_attempt",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_delivery_attempt_1",
+          "columns": [
+            "message_id",
+            "ordinal"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_delivery_attempt_message_id",
+          "column": "message_id",
+          "target_table": "integration_message",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_delivery_attempt_finished_at",
+          "rule": "finished_at IS NULL OR finished_at >= started_at"
+        }
+      ]
+    },
+    {
+      "logical": "Note",
+      "name": "incident_note",
+      "columns": [
+        {
+          "logical": "Note.event_id",
+          "name": "event_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Note.kind",
+          "name": "kind",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": [
+            "diagnostic",
+            "comment",
+            "cc_reply",
+            "coordinator_return_comment"
+          ],
+          "russian_domain": "диагностика / комментарий / ответ КЦ / комментарий возврата"
+        },
+        {
+          "logical": "Note.text",
+          "name": "text",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "непустой текст"
+        },
+        {
+          "logical": "Note.message_id",
+          "name": "message_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        }
+      ],
+      "pk": {
+        "name": "pk_incident_note",
+        "columns": [
+          "event_id"
+        ]
+      },
+      "unique": [],
+      "foreign_keys": [
+        {
+          "name": "fk_incident_note_event_id",
+          "column": "event_id",
+          "target_table": "incident_event",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_note_message_id",
+          "column": "message_id",
+          "target_table": "integration_message",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_incident_note_rule_1",
+          "rule": "kind=cc_reply требует message_id NOT NULL; остальные ветви не объявляются ответами КЦ"
+        }
+      ]
+    },
+    {
+      "logical": "Event",
+      "name": "incident_event",
+      "columns": [
+        {
+          "logical": "Event.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "Event.incident_id",
+          "name": "incident_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Event.sequence",
+          "name": "sequence",
+          "type": "integer",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "порядковый номер"
+        },
+        {
+          "logical": "Event.actor_id",
+          "name": "actor_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Event.occurred_at",
+          "name": "occurred_at",
+          "type": "timestamptz(6)",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "Event.kind",
+          "name": "kind",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "код события"
+        },
+        {
+          "logical": "Event.completion_id",
+          "name": "completion_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Event.reopen_id",
+          "name": "reopen_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Event.request_id",
+          "name": "request_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Event.ei_mass_id",
+          "name": "ei_mass_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Event.cause_id",
+          "name": "cause_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Event.ei_duplicate_id",
+          "name": "ei_duplicate_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Event.mi_duplicate_id",
+          "name": "mi_duplicate_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        }
+      ],
+      "pk": {
+        "name": "pk_incident_event",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_incident_event_1",
+          "columns": [
+            "incident_id",
+            "sequence"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_incident_event_incident_id",
+          "column": "incident_id",
+          "target_table": "incident",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_event_actor_id",
+          "column": "actor_id",
+          "target_table": "action_actor",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_event_completion_id",
+          "column": "completion_id",
+          "target_table": "incident_completion",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_event_reopen_id",
+          "column": "reopen_id",
+          "target_table": "incident_reopen",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_event_request_id",
+          "column": "request_id",
+          "target_table": "clarification_request",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_event_ei_mass_id",
+          "column": "ei_mass_id",
+          "target_table": "ei_mass_link",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_event_cause_id",
+          "column": "cause_id",
+          "target_table": "mi_cause_link",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_event_ei_duplicate_id",
+          "column": "ei_duplicate_id",
+          "target_table": "ei_duplicate_link",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_incident_event_mi_duplicate_id",
+          "column": "mi_duplicate_id",
+          "target_table": "mi_duplicate_link",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": []
+    },
+    {
+      "logical": "Change",
+      "name": "incident_attribute_change",
+      "columns": [
+        {
+          "logical": "Change.event_id",
+          "name": "event_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "Change.attribute_path",
+          "name": "attribute_path",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "код атрибута"
+        },
+        {
+          "logical": "Change.old_value",
+          "name": "old_value",
+          "type": "jsonb",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "типизированное скалярное значение"
+        },
+        {
+          "logical": "Change.new_value",
+          "name": "new_value",
+          "type": "jsonb",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "типизированное скалярное значение"
+        }
+      ],
+      "pk": {
+        "name": "pk_incident_attribute_change",
+        "columns": [
+          "event_id",
+          "attribute_path"
+        ]
+      },
+      "unique": [],
+      "foreign_keys": [
+        {
+          "name": "fk_incident_attribute_change_event_id",
+          "column": "event_id",
+          "target_table": "incident_event",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": []
+    },
+    {
+      "logical": "CauseResult",
+      "name": "cause_result_delivery",
+      "columns": [
+        {
+          "logical": "CauseResult.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "CauseResult.cause_link_id",
+          "name": "cause_link_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "CauseResult.completion_id",
+          "name": "completion_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "CauseResult.event_id",
+          "name": "event_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        }
+      ],
+      "pk": {
+        "name": "pk_cause_result_delivery",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [
+        {
+          "name": "uq_cause_result_delivery_1",
+          "columns": [
+            "cause_link_id",
+            "completion_id"
+          ],
+          "dependency": null,
+          "deferrable": false
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "fk_cause_result_delivery_cause_link_id",
+          "column": "cause_link_id",
+          "target_table": "mi_cause_link",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_cause_result_delivery_completion_id",
+          "column": "completion_id",
+          "target_table": "incident_completion",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_cause_result_delivery_event_id",
+          "column": "event_id",
+          "target_table": "incident_event",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": []
+    },
+    {
+      "logical": "AdminEvent",
+      "name": "admin_event",
+      "columns": [
+        {
+          "logical": "AdminEvent.id",
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "default": "GENERATED ALWAYS AS IDENTITY",
+          "identity": true,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "идентификатор"
+        },
+        {
+          "logical": "AdminEvent.actor_id",
+          "name": "actor_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "AdminEvent.occurred_at",
+          "name": "occurred_at",
+          "type": "timestamptz(6)",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "момент"
+        },
+        {
+          "logical": "AdminEvent.action",
+          "name": "action",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "код"
+        },
+        {
+          "logical": "AdminEvent.target_user_id",
+          "name": "target_user_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "AdminEvent.target_team_id",
+          "name": "target_team_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "AdminEvent.target_membership_id",
+          "name": "target_membership_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "AdminEvent.target_product_id",
+          "name": "target_product_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "AdminEvent.target_problem_id",
+          "name": "target_problem_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "AdminEvent.target_urgency_id",
+          "name": "target_urgency_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "AdminEvent.target_impact_id",
+          "name": "target_impact_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "AdminEvent.target_ei_rule_id",
+          "name": "target_ei_rule_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "AdminEvent.target_mi_rule_id",
+          "name": "target_mi_rule_id",
+          "type": "bigint",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        }
+      ],
+      "pk": {
+        "name": "pk_admin_event",
+        "columns": [
+          "id"
+        ]
+      },
+      "unique": [],
+      "foreign_keys": [
+        {
+          "name": "fk_admin_event_actor_id",
+          "column": "actor_id",
+          "target_table": "action_actor",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_admin_event_target_user_id",
+          "column": "target_user_id",
+          "target_table": "app_user",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_admin_event_target_team_id",
+          "column": "target_team_id",
+          "target_table": "support_team",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_admin_event_target_membership_id",
+          "column": "target_membership_id",
+          "target_table": "team_membership",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_admin_event_target_product_id",
+          "column": "target_product_id",
+          "target_table": "product",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_admin_event_target_problem_id",
+          "column": "target_problem_id",
+          "target_table": "problem_type",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_admin_event_target_urgency_id",
+          "column": "target_urgency_id",
+          "target_table": "urgency_level",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_admin_event_target_impact_id",
+          "column": "target_impact_id",
+          "target_table": "impact_level",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_admin_event_target_ei_rule_id",
+          "column": "target_ei_rule_id",
+          "target_table": "ei_sla_rule",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        },
+        {
+          "name": "fk_admin_event_target_mi_rule_id",
+          "column": "target_mi_rule_id",
+          "target_table": "mi_sla_rule",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_admin_event_rule_1",
+          "rule": "Ровно одна ненулевая target_* ссылка (num_nonnulls=1)"
+        }
+      ]
+    },
+    {
+      "logical": "AdminChange",
+      "name": "admin_attribute_change",
+      "columns": [
+        {
+          "logical": "AdminChange.event_id",
+          "name": "event_id",
+          "type": "bigint",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "ссылка"
+        },
+        {
+          "logical": "AdminChange.attribute_path",
+          "name": "attribute_path",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "identity": false,
+          "collation": "C",
+          "enum": null,
+          "russian_domain": "код атрибута"
+        },
+        {
+          "logical": "AdminChange.old_value",
+          "name": "old_value",
+          "type": "jsonb",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "типизированное скалярное значение"
+        },
+        {
+          "logical": "AdminChange.new_value",
+          "name": "new_value",
+          "type": "jsonb",
+          "nullable": true,
+          "default": null,
+          "identity": false,
+          "collation": null,
+          "enum": null,
+          "russian_domain": "типизированное скалярное значение"
+        }
+      ],
+      "pk": {
+        "name": "pk_admin_attribute_change",
+        "columns": [
+          "event_id",
+          "attribute_path"
+        ]
+      },
+      "unique": [],
+      "foreign_keys": [
+        {
+          "name": "fk_admin_attribute_change_event_id",
+          "column": "event_id",
+          "target_table": "admin_event",
+          "target_column": "id",
+          "on_delete": "RESTRICT",
+          "on_update": "RESTRICT",
+          "deferrable": false
+        }
+      ],
+      "checks": []
+    }
+  ],
+  "reviewed_spec_sha256": "ff351d0469016ded94bf1bc298eee3ea7fb70d43db088332537f924dfc24a23e",
+  "resolved_checks": [
+    {
+      "table": "app_user",
+      "name": "ck_app_user_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "app_user",
+      "name": "ck_app_user_col_2",
+      "expression": "access_category IN ('engineer','administrator')"
+    },
+    {
+      "table": "support_team",
+      "name": "ck_support_team_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "support_team",
+      "name": "ck_support_team_col_2",
+      "expression": "purpose IN ('support','coordinators')"
+    },
+    {
+      "table": "team_membership",
+      "name": "ck_team_membership_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "team_membership",
+      "name": "ck_team_membership_col_2",
+      "expression": "isfinite(started_at)"
+    },
+    {
+      "table": "team_membership",
+      "name": "ck_team_membership_col_3",
+      "expression": "isfinite(ended_at)"
+    },
+    {
+      "table": "team_membership",
+      "name": "ck_team_membership_ended_at",
+      "expression": "ended_at IS NULL OR ended_at>=started_at"
+    },
+    {
+      "table": "integration_client",
+      "name": "ck_integration_client_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "action_actor",
+      "name": "ck_action_actor_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "action_actor",
+      "name": "ck_action_actor_col_2",
+      "expression": "kind IN ('user','integration','system')"
+    },
+    {
+      "table": "action_actor",
+      "name": "ck_action_actor_rule_1",
+      "expression": "(kind='user' AND user_id IS NOT NULL AND client_id IS NULL) OR (kind='integration' AND user_id IS NULL AND client_id IS NOT NULL) OR (kind='system' AND user_id IS NULL AND client_id IS NULL)"
+    },
+    {
+      "table": "product",
+      "name": "ck_product_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "problem_type",
+      "name": "ck_problem_type_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "urgency_level",
+      "name": "ck_urgency_level_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "impact_level",
+      "name": "ck_impact_level_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "incident_status",
+      "name": "ck_incident_status_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "completion_substatus",
+      "name": "ck_completion_substatus_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "completion_reason",
+      "name": "ck_completion_reason_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "completion_reason",
+      "name": "ck_completion_reason_col_2",
+      "expression": "mode IN ('manual','automatic')"
+    },
+    {
+      "table": "allowed_completion_result",
+      "name": "ck_allowed_completion_result_col_1",
+      "expression": "incident_kind IN ('ei','mi')"
+    },
+    {
+      "table": "sla_period_kind",
+      "name": "ck_sla_period_kind_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "ei_sla_rule",
+      "name": "ck_ei_sla_rule_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "ei_sla_rule",
+      "name": "ck_ei_sla_rule_col_2",
+      "expression": "edition>0"
+    },
+    {
+      "table": "ei_sla_rule",
+      "name": "ck_ei_sla_rule_col_3",
+      "expression": "duration_seconds>0"
+    },
+    {
+      "table": "mi_sla_rule",
+      "name": "ck_mi_sla_rule_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "mi_sla_rule",
+      "name": "ck_mi_sla_rule_col_2",
+      "expression": "edition>0"
+    },
+    {
+      "table": "mi_sla_rule",
+      "name": "ck_mi_sla_rule_col_3",
+      "expression": "duration_seconds>0"
+    },
+    {
+      "table": "incident",
+      "name": "ck_incident_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "incident",
+      "name": "ck_incident_col_2",
+      "expression": "kind IN ('ei','mi')"
+    },
+    {
+      "table": "incident",
+      "name": "ck_incident_col_3",
+      "expression": "summary ~ '[^[:space:]   -     　]'"
+    },
+    {
+      "table": "incident",
+      "name": "ck_incident_col_4",
+      "expression": "description ~ '[^[:space:]   -     　]'"
+    },
+    {
+      "table": "incident",
+      "name": "ck_incident_col_5",
+      "expression": "isfinite(registered_at)"
+    },
+    {
+      "table": "incident",
+      "name": "ck_incident_rule_1",
+      "expression": "(kind='ei' AND number ~ '^INC[0-9]{12}$' AND right(number,12)<>'000000000000') OR (kind='mi' AND number ~ '^MI[0-9]{12}$' AND right(number,12)<>'000000000000')"
+    },
+    {
+      "table": "incident",
+      "name": "ck_incident_rule_2",
+      "expression": "(kind<>'mi' OR (summary IS NOT NULL AND summary ~ '[^[:space:]   -     　]')) AND (kind<>'ei' OR urgency_id IS NOT NULL)"
+    },
+    {
+      "table": "mass_incident",
+      "name": "ck_mass_incident_col_1",
+      "expression": "product_ownership IN ('own','supplier')"
+    },
+    {
+      "table": "mass_incident",
+      "name": "ck_mass_incident_col_2",
+      "expression": "isfinite(started_at)"
+    },
+    {
+      "table": "mi_sla_assignment",
+      "name": "ck_mi_sla_assignment_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "mi_sla_assignment",
+      "name": "ck_mi_sla_assignment_col_2",
+      "expression": "sequence>0"
+    },
+    {
+      "table": "mi_sla_assignment",
+      "name": "ck_mi_sla_assignment_col_3",
+      "expression": "isfinite(started_at)"
+    },
+    {
+      "table": "mi_sla_assignment",
+      "name": "ck_mi_sla_assignment_col_4",
+      "expression": "isfinite(ended_at)"
+    },
+    {
+      "table": "mi_sla_assignment",
+      "name": "ck_mi_sla_assignment_ended_at",
+      "expression": "ended_at IS NULL OR ended_at>=started_at"
+    },
+    {
+      "table": "ei_mass_link",
+      "name": "ck_ei_mass_link_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "ei_mass_link",
+      "name": "ck_ei_mass_link_col_2",
+      "expression": "isfinite(created_at)"
+    },
+    {
+      "table": "ei_mass_link",
+      "name": "ck_ei_mass_link_col_3",
+      "expression": "isfinite(ended_at)"
+    },
+    {
+      "table": "ei_mass_link",
+      "name": "ck_ei_mass_link_ended_at",
+      "expression": "ended_at IS NULL OR ended_at>=created_at"
+    },
+    {
+      "table": "mi_cause_link",
+      "name": "ck_mi_cause_link_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "mi_cause_link",
+      "name": "ck_mi_cause_link_col_2",
+      "expression": "isfinite(created_at)"
+    },
+    {
+      "table": "mi_cause_link",
+      "name": "ck_mi_cause_link_col_3",
+      "expression": "isfinite(ended_at)"
+    },
+    {
+      "table": "mi_cause_link",
+      "name": "ck_mi_cause_link_ended_at",
+      "expression": "ended_at IS NULL OR ended_at>=created_at"
+    },
+    {
+      "table": "mi_cause_link",
+      "name": "ck_mi_cause_link_rule_1",
+      "expression": "effect_id<>cause_id"
+    },
+    {
+      "table": "ei_duplicate_link",
+      "name": "ck_ei_duplicate_link_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "ei_duplicate_link",
+      "name": "ck_ei_duplicate_link_col_2",
+      "expression": "isfinite(created_at)"
+    },
+    {
+      "table": "ei_duplicate_link",
+      "name": "ck_ei_duplicate_link_col_3",
+      "expression": "isfinite(ended_at)"
+    },
+    {
+      "table": "ei_duplicate_link",
+      "name": "ck_ei_duplicate_link_ended_at",
+      "expression": "ended_at IS NULL OR ended_at>=created_at"
+    },
+    {
+      "table": "ei_duplicate_link",
+      "name": "ck_ei_duplicate_link_rule_1",
+      "expression": "duplicate_id<>master_id"
+    },
+    {
+      "table": "mi_duplicate_link",
+      "name": "ck_mi_duplicate_link_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "mi_duplicate_link",
+      "name": "ck_mi_duplicate_link_col_2",
+      "expression": "isfinite(created_at)"
+    },
+    {
+      "table": "mi_duplicate_link",
+      "name": "ck_mi_duplicate_link_col_3",
+      "expression": "isfinite(ended_at)"
+    },
+    {
+      "table": "mi_duplicate_link",
+      "name": "ck_mi_duplicate_link_ended_at",
+      "expression": "ended_at IS NULL OR ended_at>=created_at"
+    },
+    {
+      "table": "mi_duplicate_link",
+      "name": "ck_mi_duplicate_link_rule_1",
+      "expression": "duplicate_id<>master_id"
+    },
+    {
+      "table": "clarification_request",
+      "name": "ck_clarification_request_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "clarification_request",
+      "name": "ck_clarification_request_col_2",
+      "expression": "isfinite(created_at)"
+    },
+    {
+      "table": "clarification_request",
+      "name": "ck_clarification_request_col_3",
+      "expression": "text ~ '[^[:space:]   -     　]'"
+    },
+    {
+      "table": "clarification_request",
+      "name": "ck_clarification_request_col_4",
+      "expression": "isfinite(confirmed_at)"
+    },
+    {
+      "table": "clarification_request",
+      "name": "ck_clarification_request_col_5",
+      "expression": "isfinite(finished_at)"
+    },
+    {
+      "table": "clarification_request",
+      "name": "ck_clarification_request_col_6",
+      "expression": "finish_reason IN ('timely_reply','manual_stop','timeout_completion','other_completion')"
+    },
+    {
+      "table": "clarification_request",
+      "name": "ck_clarification_request_rule_1",
+      "expression": "(finished_at IS NULL) = (finish_reason IS NULL)"
+    },
+    {
+      "table": "clarification_request",
+      "name": "ck_clarification_request_rule_2",
+      "expression": "confirmed_at IS NULL OR confirmed_at>=created_at"
+    },
+    {
+      "table": "clarification_request",
+      "name": "ck_clarification_request_rule_3",
+      "expression": "finished_at IS NULL OR confirmed_at IS NULL OR finished_at>=confirmed_at"
+    },
+    {
+      "table": "incident_completion",
+      "name": "ck_incident_completion_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "incident_completion",
+      "name": "ck_incident_completion_col_2",
+      "expression": "ordinal>0"
+    },
+    {
+      "table": "incident_completion",
+      "name": "ck_incident_completion_col_3",
+      "expression": "isfinite(completed_at)"
+    },
+    {
+      "table": "incident_completion",
+      "name": "ck_incident_completion_col_4",
+      "expression": "solution ~ '[^[:space:]   -     　]'"
+    },
+    {
+      "table": "completion_basis",
+      "name": "ck_completion_basis_rule_1",
+      "expression": "num_nonnulls(request_id,ei_mass_id,ei_duplicate_id,mi_duplicate_id)=1"
+    },
+    {
+      "table": "incident_reopen",
+      "name": "ck_incident_reopen_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "incident_reopen",
+      "name": "ck_incident_reopen_col_2",
+      "expression": "isfinite(reopened_at)"
+    },
+    {
+      "table": "incident_reopen",
+      "name": "ck_incident_reopen_col_3",
+      "expression": "mode IN ('late_cc_reply','cause_return')"
+    },
+    {
+      "table": "incident_reopen",
+      "name": "ck_incident_reopen_col_4",
+      "expression": "comment ~ '[^[:space:]   -     　]'"
+    },
+    {
+      "table": "incident_reopen",
+      "name": "ck_incident_reopen_rule_1",
+      "expression": "(mode='late_cc_reply' AND message_id IS NOT NULL AND cause_link_id IS NULL AND comment IS NULL) OR (mode='cause_return' AND cause_link_id IS NOT NULL AND message_id IS NULL AND comment IS NOT NULL)"
+    },
+    {
+      "table": "sla_period",
+      "name": "ck_sla_period_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "sla_period",
+      "name": "ck_sla_period_col_2",
+      "expression": "sequence>0"
+    },
+    {
+      "table": "sla_period",
+      "name": "ck_sla_period_col_3",
+      "expression": "isfinite(started_at)"
+    },
+    {
+      "table": "sla_period",
+      "name": "ck_sla_period_col_4",
+      "expression": "isfinite(ended_at)"
+    },
+    {
+      "table": "sla_period",
+      "name": "ck_sla_period_ended_at",
+      "expression": "ended_at IS NULL OR ended_at>=started_at"
+    },
+    {
+      "table": "sla_period_basis",
+      "name": "ck_sla_period_basis_rule_1",
+      "expression": "num_nonnulls(request_id,mi_duplicate_id,completion_id)=1"
+    },
+    {
+      "table": "integration_message",
+      "name": "ck_integration_message_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "integration_message",
+      "name": "ck_integration_message_col_2",
+      "expression": "direction IN ('inbound','outbound')"
+    },
+    {
+      "table": "integration_message",
+      "name": "ck_integration_message_col_3",
+      "expression": "kind IN ('registration','reply','request','result')"
+    },
+    {
+      "table": "integration_message",
+      "name": "ck_integration_message_col_4",
+      "expression": "isfinite(accepted_at)"
+    },
+    {
+      "table": "integration_message",
+      "name": "ck_integration_message_rule_1",
+      "expression": "num_nonnulls(registered_ei_id,request_id,completion_id)<=1"
+    },
+    {
+      "table": "integration_message",
+      "name": "ck_integration_message_direction_kind",
+      "expression": "(direction='inbound' AND kind IN ('registration','reply')) OR (direction='outbound' AND kind IN ('request','result'))"
+    },
+    {
+      "table": "delivery_attempt",
+      "name": "ck_delivery_attempt_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "delivery_attempt",
+      "name": "ck_delivery_attempt_col_2",
+      "expression": "ordinal>0"
+    },
+    {
+      "table": "delivery_attempt",
+      "name": "ck_delivery_attempt_col_3",
+      "expression": "isfinite(started_at)"
+    },
+    {
+      "table": "delivery_attempt",
+      "name": "ck_delivery_attempt_col_4",
+      "expression": "isfinite(finished_at)"
+    },
+    {
+      "table": "delivery_attempt",
+      "name": "ck_delivery_attempt_col_5",
+      "expression": "outcome IN ('success','failure','uncertain','retry','conflict')"
+    },
+    {
+      "table": "delivery_attempt",
+      "name": "ck_delivery_attempt_finished_at",
+      "expression": "finished_at IS NULL OR finished_at>=started_at"
+    },
+    {
+      "table": "incident_note",
+      "name": "ck_incident_note_col_1",
+      "expression": "kind IN ('diagnostic','comment','cc_reply','coordinator_return_comment')"
+    },
+    {
+      "table": "incident_note",
+      "name": "ck_incident_note_col_2",
+      "expression": "text ~ '[^[:space:]   -     　]'"
+    },
+    {
+      "table": "incident_note",
+      "name": "ck_incident_note_rule_1",
+      "expression": "kind<>'cc_reply' OR message_id IS NOT NULL"
+    },
+    {
+      "table": "incident_event",
+      "name": "ck_incident_event_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "incident_event",
+      "name": "ck_incident_event_col_2",
+      "expression": "sequence>0"
+    },
+    {
+      "table": "incident_event",
+      "name": "ck_incident_event_col_3",
+      "expression": "isfinite(occurred_at)"
+    },
+    {
+      "table": "incident_attribute_change",
+      "name": "ck_incident_attribute_change_col_1",
+      "expression": "jsonb_typeof(old_value) IN ('null','boolean','number','string')"
+    },
+    {
+      "table": "incident_attribute_change",
+      "name": "ck_incident_attribute_change_col_2",
+      "expression": "jsonb_typeof(new_value) IN ('null','boolean','number','string')"
+    },
+    {
+      "table": "cause_result_delivery",
+      "name": "ck_cause_result_delivery_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "admin_event",
+      "name": "ck_admin_event_col_1",
+      "expression": "id>0"
+    },
+    {
+      "table": "admin_event",
+      "name": "ck_admin_event_col_2",
+      "expression": "isfinite(occurred_at)"
+    },
+    {
+      "table": "admin_event",
+      "name": "ck_admin_event_rule_1",
+      "expression": "num_nonnulls(target_user_id,target_team_id,target_membership_id,target_product_id,target_problem_id,target_urgency_id,target_impact_id,target_ei_rule_id,target_mi_rule_id)=1"
+    },
+    {
+      "table": "admin_attribute_change",
+      "name": "ck_admin_attribute_change_col_1",
+      "expression": "jsonb_typeof(old_value) IN ('null','boolean','number','string')"
+    },
+    {
+      "table": "admin_attribute_change",
+      "name": "ck_admin_attribute_change_col_2",
+      "expression": "jsonb_typeof(new_value) IN ('null','boolean','number','string')"
+    }
+  ],
+  "sequence_privileges": {
+    "runtime_identity": {
+      "usage": true,
+      "select": false,
+      "update": false
+    },
+    "runtime_incident_number": {
+      "usage": false,
+      "select": false,
+      "update": false
+    },
+    "number_assignment": "ims.guard_row SECURITY DEFINER owned by ims_owner"
+  }
+}
