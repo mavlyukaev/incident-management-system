@@ -2,6 +2,8 @@ import re, os
 import pytest
 import stand
 stand.configure()
+os.environ['IMS_HOME']=str(stand.root/'tests')
+(stand.root/'tests').mkdir(exist_ok=True)
 os.environ['IMS_JOBS']='off'
 from fastapi.testclient import TestClient
 from app.main import app

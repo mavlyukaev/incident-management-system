@@ -34,6 +34,8 @@ def test_registration():
             a,b=pool.map(lambda _:send(c,f),range(2))
         assert a.status_code==201 and a.json()==b.json(),a.text
         assert send(c,dict(f,description="x")).status_code==409
+        assert send(c,dict(reversed(list(f.items())))).json()==a.json()
+        assert send(c,dict(f,message_id=str(uuid4()))).json()!=a.json()
         n=a.json()["incident_number"]
         assert send(c,dict(f,message_id=str(uuid4()),product="bad")).status_code==422
         login(c,"anna")
