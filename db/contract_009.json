@@ -1,0 +1,11 @@
+{
+  "version": "IMS 009 deferred batch; event completion context",
+  "validator_sha256": "c6fbfffae9fc6536a6b12a36bca6ec1db4add9763ab1a4d64e32834759dc8fcf",
+  "prior_sha256": "4d33bb427a47395f48baca8c8fac19d602de398df165ec0059c038111c2623cb",
+  "files": {
+    "migrations/009_event_completion.sql": "dd615bf0a2fd2022f4892be2a7ea8a062622816164aab53bd0d79a23a5deccba",
+    "upgrade_007_to_009.sql": "9724f3bf3774c00bfab180e5a43da56e42fd54fa9cf8cb952118c9ffa33139fe",
+    "rollback/009_to_008.sql": "9c1bc473140a9368b29504ab3d7eb380644209fa1d3cfeea3fa3abd51ad295de",
+    "audit_009.sql": "9fd84368c9631424dc9c0dd434693897fbdffeb72639e92612608ff9b68469ca"
+  }
+}
