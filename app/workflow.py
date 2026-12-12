@@ -41,6 +41,9 @@ def finish(s,i,at,code,solution,actor=None,reason="MANUAL",**basis):
     move(s,i,actor,at,"Завершение · "+subname(s,code),DONE,i["assignee_id"],completion_id=cid)
     if i["kind"]=="ei":
         outbound(s,i,"result",completion=cid,code=code,solution=solution,at=at)
+    else:
+        from .links import cascade
+        cascade(s,i,at)
     return cid
 
 

@@ -5,8 +5,9 @@
 <section class="panel"><div class="grid"><article><small>{{i.product}} · {{i.registered_at|dt}} UTC</small><h2>{{i.summary or i.problem}}</h2><p>{{i.description}}</p>
 {% if i.kind=='mi' %}{{'Свой продукт' if i.product_ownership=='own' else 'Продукт поставщика'}} · Начало {{i.started_at|dt}} UTC<p>Потребители — {{'да' if i.affects_consumers else 'нет'}} · Продажи — {{'да' if i.affects_sales else 'нет'}}</p>{% else %}Обращение {{i.external_request_id}} · {{i.urgency}}<p>{{i.operation_context or ''}}</p>{% endif %}</article>
 <article><small>ОСТАТОК SLA · {{{'counted':'Учёт','closed':'Завершено','cc_wait':'Пауза КЦ','mi_master_wait':'Ожидает завершения мастера'}[i.mode]}}</small><h2 class="{{'late' if i.remaining<=0}}">{{i.remaining|sla}} / {{i.norm|sla}}</h2>Влияние · {{i.impact}}<p>{{i.team}} · {{i.person or 'Без исполнителя'}}</p></article></div></section>
-<nav class="tabs"><button data-tab="work">Обработка</button><button data-tab="history">История</button>{% if i.kind=="ei" %}<button data-tab="exchange">Обмен</button>{% endif %}</nav>
+<nav class="tabs"><button data-tab="work">Обработка</button><button data-tab="links">Связи</button><button data-tab="history">История</button>{% if i.kind=="ei" %}<button data-tab="exchange">Обмен</button>{% endif %}</nav>
 {% macro team(exclude=false) %}<select name="team" required>{% for t in teams if not exclude or t.id!=i.team_id and t.purpose=='support' %}<option value="{{t.code}}">{{t.name}}</option>{% endfor %}</select>{% endmacro %}
+{% include "links.html" %}
 <section id="work" class="panel tab">
 {% if rights.take %}<form method="post">{{action('take')}}<button>Принять в работу</button></form>{% elif rights.edit %}<form method="post">{{action('note')}}<textarea required name="text" placeholder="Внутренняя запись"></textarea><button>Сохранить запись</button></form>{% else %}Только просмотр{% endif %}
 {% if user.coord and returned %}<form method="post">{{action('assign')}}{{team(true)}}<button>Переназначить</button></form>{% endif %}
@@ -20,7 +21,7 @@
 {% if i.kind=='ei' %}<form method="post">{{action('transfer')}}{{team(true)}}<button>Передать</button></form>{% endif %}
 <p><button class="light" onclick="document.querySelector('dialog').showModal()">Вернуть координаторам</button></p><dialog><h2>Возврат координаторам</h2><form class="stack" method="post">{{action('return')}}<textarea required name="text" placeholder="Причина возврата"></textarea><button>Подтвердить возврат</button><button type="button" class="light" onclick="this.closest('dialog').close()">Отмена</button></form></dialog>
 {% endif %}
-{% if i.mode!='mi_master_wait' %}<hr><details><summary>Завершить инцидент</summary><form method="post" class="stack">{{action('finish')}}<select name="code">{% for k,name in codes.items() %}<option value="{{k}}">{{name}}</option>{% endfor %}</select><textarea name="text" required placeholder="Решение для передачи"></textarea><button>Завершить</button></form></details>{% endif %}
+{% if i.mode!='mi_master_wait' %}<hr><details><summary>Завершить инцидент</summary>{% for x in links if not x.ended_at and x.target==i.number %}<p>{{x.title}} · {{x.source}}</p>{% endfor %}<form method="post" class="stack">{{action('finish')}}<select name="code">{% for k,name in codes.items() %}<option value="{{k}}">{{name}}</option>{% endfor %}</select><textarea name="text" required placeholder="Решение для передачи"></textarea><button>Завершить</button></form></details>{% endif %}
 {% endif %}
 {% for x in results %}<h3>{{x.label}} · {{x.completed_at|dt}}</h3>{{x.reason}}<p>{{x.solution}}</p>{% endfor %}
 </section>

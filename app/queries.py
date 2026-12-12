@@ -69,5 +69,6 @@ def detail(s,number):
     codes={x["code"]:x["name"] for x in s.all("""select b.* from allowed_completion_result a join completion_reason r
         on r.id=a.reason_id join completion_substatus b on b.id=a.substatus_id where r.mode='manual'
         and b.available_for_new and a.incident_kind=%s""",i["kind"]) if x["code"] in MANUAL}
-    return dict(i=i,events=events,requests=requests,messages=messages,returned=returned(s,i),
+    from .links import related
+    return dict(i=i,links=related(s,i),events=events,requests=requests,messages=messages,returned=returned(s,i),
                 results=results,codes=codes,q=next((x for x in requests if not x["finished_at"]),None))

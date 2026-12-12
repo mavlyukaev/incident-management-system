@@ -108,6 +108,9 @@ def act(s,u,number,f):
     if op=="take":
         require(rights_here["take"])
         move(s,i,u["actor"],at,"Принятие",WORK,u["id"])
+    elif op in ("link","unlink","newcause","reopen"):
+        from .links import change
+        change(s,u,i,f,at,rights_here)
     elif op=="note":
         require(rights_here["edit"])
         event(s,i,u["actor"],at,"Диагностика",note=("diagnostic",field(f,"text")))
