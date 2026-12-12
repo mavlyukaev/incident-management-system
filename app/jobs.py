@@ -2,7 +2,7 @@ import json,os,logging,re
 from datetime import datetime
 import httpx
 from .storage import transaction,now
-from .integration import dispatch,attempt,process
+from .integration import dispatch,ordered,attempt,process
 from .workflow import confirm,incident,timeout
 
 
@@ -15,14 +15,18 @@ def drain():
 
 
 def timers(at=None):
-    with dispatch:
-        drain()
-        with transaction(True) as s:
-            for q in s.all("""select q.*,i.number from clarification_request q join incident i on i.id=q.incident_id
-              where finished_at is null and confirmed_at+interval '72 hours'<=%s and not exists
-              (select from integration_message m where m.request_id=q.id and m.processing_state='received')
-              order by i.id""",at or now()):
-                timeout(s,q,incident(s,q["number"]))
+    with ordered() as admitted:
+        run_due(at or admitted)
+
+
+def run_due(at):
+    drain()
+    with transaction(True) as s:
+        for q in s.all("""select q.*,i.number from clarification_request q join incident i on i.id=q.incident_id
+          where finished_at is null and confirmed_at+interval '72 hours'<=%s and not exists
+          (select from integration_message m where m.request_id=q.id and m.processing_state='received')
+          order by i.id""",at):
+            timeout(s,q,incident(s,q["number"]))
 
 
 def deliver(client):

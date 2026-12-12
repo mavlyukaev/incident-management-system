@@ -1,7 +1,7 @@
 <section class="panel tab" id="links" hidden><h2>Связи</h2>
 {% for x in links %}<div class="row">{{x.title}} · <a href="/incidents/{{x.source}}">{{x.source}}</a> → <a href="/incidents/{{x.target}}">{{x.target}}</a> · {{x.created_at|dt}} · {{'Снята ' + (x.ended_at|dt) if x.ended_at else 'Действует'}}
 {% if not x.ended_at and x.source==i.number %}
-{% if rights.mine or user.coord and x.category=='mi' and i.state!='completed' %}<form method="post">{{action('unlink')}}<input type="hidden" name="edge" value="{{x.category}}"><button class="light">Снять</button></form>{% endif %}
+{% if rights.edit or rights.mine and x.category=="mass" and results and results[0].code!="ei_duplicate" or user.coord and x.category=='mi' and i.state!='completed' %}<form method="post">{{action('unlink')}}<input type="hidden" name="edge" value="{{x.category}}"><button class="light">Снять</button></form>{% endif %}
 {% if x.category=='cause' and i.team_id in user.teams %}<form method="post">{{action('reopen')}}<input type="hidden" name="edge" value="cause"><textarea name="text" required placeholder="Обоснование возврата причины"></textarea><button>Вернуть причину</button></form>{% endif %}
 {% endif %}</div>{% else %}Связей нет{% endfor %}
 {% if rights.edit or rights.mine and i.kind=='ei' and results[0].code!='ei_duplicate' %}

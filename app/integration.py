@@ -1,7 +1,9 @@
 import json
 import os
 import secrets
-from threading import RLock
+from contextlib import contextmanager
+from threading import RLock, Condition
+from collections import deque
 from fastapi import APIRouter,Request
 from fastapi.responses import JSONResponse
 from starlette.concurrency import run_in_threadpool
@@ -12,6 +14,26 @@ from .services import register
 
 router=APIRouter()
 dispatch=RLock()
+_gate=Condition()
+_waiters=deque()
+
+
+@contextmanager
+def ordered():
+    """Stamp admissions before waiting on a write. Timers use the same FIFO."""
+    ticket=object()
+    with _gate:
+        at=now()
+        _waiters.append(ticket)
+        _gate.wait_for(lambda: _waiters[0] is ticket)
+    try:
+        with dispatch:
+            yield at
+    finally:
+        with _gate:
+            _waiters.popleft()
+            _gate.notify_all()
+
 fields={
     "registration":"message_id external_request_id product problem description team urgency impact",
     "reply":"message_id request_ref external_request_id incident_number text",
@@ -78,8 +100,7 @@ def process(mid):
 
 
 def accept(kind,f,auth):
-    with dispatch:
-        at=now()
+    with ordered() as at:
         with transaction(True) as s:
             client=next((c["id"] for c in s.all("select * from integration_client where active")
                          if c["credential_reference"] and c["credential_reference"].startswith("CC_IN")
@@ -103,6 +124,14 @@ def accept(kind,f,auth):
                       and i.number=%s and e.external_request_id=%s""",client,f["request_ref"],f["incident_number"],f["external_request_id"])
                     require(rid,"Запрос не найден",404)
                 mid=message(s,client,kind,f,at,rid)
+        # A previous reply may have been stored while the first receipt was missing.
+        if kind=="reply":
+            with transaction() as s:
+                earlier=s.all("""select id from integration_message where request_id=
+                  (select request_id from integration_message where id=%s) and id<%s
+                  and kind='reply' and processing_state='received' order by accepted_at,id""",mid,mid)
+            for row in earlier:
+                process(row["id"])
         return process(mid)
 
 

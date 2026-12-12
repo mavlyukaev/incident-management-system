@@ -47,18 +47,18 @@ def choices(s):
 def detail(s,number):
     i=s.one(QUERY+" where i.number=%s",now(),number)
     require(i,"Карточка не найдена",404)
-    events=s.all("""select e.*,n.text,coalesce(u.display_name,c.name,'Система') author,
+    events=s.all("""select e.*,n.text,ic.solution,coalesce(u.display_name,c.name,'Система') author,
       (select jsonb_object_agg(attribute_path,jsonb_build_array(old_value,new_value))
        from incident_attribute_change where event_id=e.id) delta
       from incident_event e join action_actor a on a.id=e.actor_id left join app_user u on u.id=a.user_id
-      left join integration_client c on c.id=a.client_id left join incident_note n on n.event_id=e.id
-      where incident_id=%s order by sequence desc""",i["id"])
+      left join integration_client c on c.id=a.client_id left join incident_note n on n.event_id=e.id left join incident_completion ic on ic.id=e.completion_id
+      where e.incident_id=%s order by sequence desc""",i["id"])
     from .workflow import returned,MANUAL,subname
     pk=i["id"]
     requests=s.all("""select q.*,q.confirmed_at+interval '72 hours' deadline,m.processing_state sent
       from clarification_request q left join integration_message m on m.request_id=q.id and m.kind='request'
       where q.incident_id=%s order by q.id desc""",pk)
-    messages=s.all("""select m.external_id,m.kind,m.processing_state,m.accepted_at,a.ordinal,a.outcome,
+    messages=s.all("""select m.external_id,m.direction,m.kind,m.processing_state,m.accepted_at,a.ordinal,a.outcome,
       a.started_at,m.request_id from integration_message m left join delivery_attempt a on a.message_id=m.id
       left join incident_completion c on c.id=m.completion_id left join clarification_request q on q.id=m.request_id
       where coalesce(m.registered_ei_id,c.incident_id,q.incident_id)=%s order by m.id desc,a.ordinal desc""",pk)

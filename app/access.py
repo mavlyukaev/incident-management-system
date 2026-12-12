@@ -8,7 +8,22 @@ def authenticate(login, password):
     if os.getenv("IMS_MODE") == "demo":
         require(secrets.compare_digest(password.encode(), os.environ["IMS_DEMO"].encode()), "Проверьте данные входа", 401)
         return "demo", login
-    raise Refusal("Каталог недоступен", 503)
+    import ssl, re
+    from ldap3 import Server, Tls, Connection
+    from ldap3.core.exceptions import LDAPException
+    require(password and re.fullmatch(r"[a-zA-Z0-9._-]+",login),"Проверьте данные входа",401)
+    try:
+        server=Server(os.environ["IMS_AD_HOST"],port=636,use_ssl=True,connect_timeout=5,
+                      tls=Tls(validate=ssl.CERT_REQUIRED,ca_certs_file=os.getenv("IMS_AD_CA")))
+        conn=Connection(server,user=login+"@"+os.environ["IMS_AD_DOMAIN"],password=password,
+                        receive_timeout=5,auto_referrals=False)
+        try:
+            require(conn.bind(),"Проверьте данные входа",401)
+        finally:
+            conn.unbind()
+    except (KeyError,LDAPException,OSError):
+        raise Refusal("Каталог недоступен",503)
+    return "ldap",login
 
 
 def profile(s, subject, write=False):
@@ -57,7 +72,7 @@ def administer(s, user, f):
         pk = int(f["id"])
         old = s.one(f"select * from {table} where id=%s for update", pk)
         require(old)
-        if f.get("rename") and "name" in old:
+        if not f.get("toggle") and "name" in old:
             changes = {"name":field(f,"rename")}
         elif key == "membership":
             require(not old["ended_at"])
@@ -83,7 +98,7 @@ def administer(s, user, f):
             changes = dict(user_id=uid,team_id=tid,started_at=now())
         elif key == "user":
             login = field(f,"code")
-            changes = dict(login=login,external_subject=login,identity_source=os.getenv("IMS_MODE","ldap"),
+            changes = dict(login=login,external_subject=login,identity_source="demo" if os.getenv("IMS_MODE")=="demo" else "ldap",
                            display_name=field(f,"name"),is_senior=f.get("category")=="senior",
                            access_category="administrator" if f.get("category")=="administrator" else "engineer",active=True)
         elif key.endswith("_rule"):

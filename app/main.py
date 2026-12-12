@@ -9,7 +9,8 @@ from fastapi.responses import RedirectResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from .storage import database, transaction, Refusal, require
-from .access import profile, authenticate, administer, catalog, field, os
+import os
+from .access import profile, authenticate, administer, catalog, field
 
 base = Path(__file__).parent
 templates = Jinja2Templates(directory=base/"templates")
@@ -59,7 +60,7 @@ async def form(r:Request):
 
 def page(r,name,user=None,**data):
     return templates.TemplateResponse(request=r,name=name+".html",
-        context=dict(user=user,csrf=session(r)[1] if user else "",**data),
+        context=dict(live=preview(),assets=version() if preview() else "009",user=user,csrf=session(r)[1] if user else "",**data),
         headers={"Cache-Control":"no-store"})
 
 
@@ -67,12 +68,16 @@ def page(r,name,user=None,**data):
 def refused(r,err):
     if err.status==401:
         sessions.pop(r.cookies.get("sid"),None)
+    if r.method=="POST" and r.headers.get("x-form")=="1":
+        from fastapi.responses import JSONResponse
+        return JSONResponse({"detail":err.detail},err.status)
     res = page(r,"error",error=err.detail,login=err.status==401)
     res.status_code=err.status
     return res
 
 
 @app.exception_handler(ValueError)
+@app.exception_handler(OverflowError)
 @app.exception_handler(KeyError)
 @app.exception_handler(psycopg.Error)
 def invalid(r,err):
@@ -83,12 +88,12 @@ def invalid(r,err):
 
 @app.get("/login")
 def login(r:Request):
-    return page(r,"login",token=issue(r,None))
+    return page(r,"login",token=issue(r,None),preview=preview())
 
 
 @app.post("/login")
 def enter(r:Request, f:dict=Depends(form)):
-    subject = authenticate(field(f,"login"),f.get("password",""))
+    subject = ("demo","ivan") if preview() and f.get("preview") else authenticate(field(f,"login"),f.get("password",""))
     with transaction() as s:
         profile(s,subject)
     sessions.pop(r.cookies.get("sid"),None)
@@ -106,10 +111,16 @@ async def cookie(r,call_next):
     if getattr(r.state,"new_session",False):
         res.set_cookie("sid",r.state.new_session,httponly=True,samesite="strict",
                        secure=os.getenv("IMS_MODE")!="demo",max_age=28800)
+    if res.status_code==303 and r.headers.get("x-form")=="1":
+        from fastapi.responses import JSONResponse
+        return JSONResponse({"next":res.headers["location"]})
     return res
 
 
 def issue(r,subject):
+    for stale,(_,_,exp) in list(sessions.items()):
+        if exp<=time.time():
+            sessions.pop(stale,None)
     key = secrets.token_urlsafe()
     csrf = secrets.token_urlsafe()
     sessions[key]=(subject,csrf,time.time()+28800)
@@ -196,9 +207,30 @@ def card(number:str,r:Request):
 
 @app.post("/incidents/{number}")
 def command(number:str,r:Request,f:dict=Depends(form)):
-    from .jobs import timers
-    with integration.dispatch:
-        timers()
+    from .jobs import run_due
+    with transaction() as auth:
+        engineer(profile(auth,session(r)[0]))
+    with integration.ordered() as at:
+        run_due(at)
         with transaction(True) as s:
             services.act(s,profile(s,session(r)[0],True),number,f)
     return redirect("/incidents/"+number+("?"+r.url.query if r.url.query else ""))
+
+labels=dict(status="Статус",team="Команда",assignee="Исполнитель",assigned="Назначен",
+            in_progress="Выполняется",completed="Завершён",awaiting_clarification="Ожидает уточнения",
+            COORDINATOR_RETURN="Возврат координаторам",impact_id="Влияние",duration_seconds="Норматив, с",
+            registration="Обращение",reply="Ответ",request="Запрос",result="Результат",
+            timely_reply="Получен ответ",manual_stop="Прекращено",timeout_completion="Срок истёк",
+            other_completion="Другое завершение",pending="Ожидает отправки",sent="Доставлено",
+            failed="Отказ",done="Обработано",received="Принято",rejected="Отклонено",
+            success="Успешно",uncertain="Не подтверждено",failure="Ошибка",retry="Повтор",conflict="Конфликт")
+templates.env.filters["ru"]=lambda value: labels.get(value,value if value is not None else "—")
+
+def preview():
+    return os.getenv("IMS_MODE")=="demo" and os.getenv("IMS_PREVIEW")=="1" and os.getenv("PGDATABASE")=="ims_stage52_verify"
+
+
+@app.get("/preview/version",include_in_schema=False)
+def version():
+    require(preview(),"Нет доступа",404)
+    return str(max(p.stat().st_mtime_ns for p in base.rglob("*") if p.suffix in {".html",".css",".js",".py"}))

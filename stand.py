@@ -45,6 +45,10 @@ def init():
     with owner() as c:
         from psycopg.sql import SQL, Literal
         c.execute(SQL("alter role ims_runtime password {}").format(Literal(os.environ["PGPASSWORD"])))
+    seed()
+
+
+def seed():
     with psycopg.connect() as c:
         c.execute("""
         insert into support_team(code,name,purpose,active) values
@@ -66,16 +70,29 @@ def init():
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
-    if cmd == "init":
+    if cmd == "demo-init":
+        configure()
+        env=dict(os.environ,PGUSER="postgres",PGPASSWORD=(root/"admin").read_text())
+        name="ims_stage52_verify"
+        run("createdb","-O","ims_owner",name,env=env)
+        for file in ("apply","upgrade_007_to_009"):
+            run("psql","-Xq","-d",name,"-f","db/"+file+".sql",env=env)
+        os.environ["PGDATABASE"]=name
+        seed()
+    elif cmd == "init":
         init()
     elif cmd == "stop":
         run("pg_ctl", "-D", data, "stop", "-m", "smart")
     elif cmd == "start":
         start()
-    elif cmd in ("app", "cc"):
+    elif cmd in ("app", "cc", "dev"):
         configure()
         import uvicorn
-        uvicorn.run("app.main:app" if cmd == "app" else "simulator:app",
-                    host="127.0.0.1", port=8100 if cmd == "app" else 8101)
+        if cmd=="cc":
+            os.environ["IMS_HOME"]=str(root/"preview")
+        if cmd=="dev":
+            os.environ.update(PGDATABASE="ims_stage52_verify",IMS_PREVIEW="1")
+        uvicorn.run("simulator:app" if cmd=="cc" else "app.main:app",host="127.0.0.1",
+                    port=8101 if cmd=="cc" else 8100,reload=cmd=="dev",reload_dirs=["app"] if cmd=="dev" else None)
     else:
-        sys.exit("init | start | stop | app | cc")
+        sys.exit("init | demo-init | start | stop | app | dev | cc")

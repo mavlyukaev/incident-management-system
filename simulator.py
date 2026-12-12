@@ -11,7 +11,7 @@ from app.integration import parse,error,Refusal,require,now
 
 app=FastAPI()
 home=Path(os.environ["IMS_HOME"])/"mail"
-home.mkdir(exist_ok=True)
+home.mkdir(exist_ok=True,parents=True)
 csrf=secrets.token_urlsafe()
 
 
@@ -69,7 +69,7 @@ def inbox():
 async def submit(r:Request):
     f=dict(parse_qsl((await r.body()).decode()))
     if f.get("csrf")!=csrf:
-        return JSONResponse({},403)
+        return HTMLResponse('<meta charset="utf-8"><a href="/">Обновите страницу КЦ</a>',403)
     mid=f["message_id"]
     if "ref" in f:
         ref=f["ref"]
@@ -85,6 +85,9 @@ async def submit(r:Request):
                   description=f["description"],team=f["team"],impact="high",urgency="normal")
         path="registrations"
     async with httpx.AsyncClient(trust_env=False) as client:
-        res=await client.post("http://127.0.0.1:8100/api/v1/cc/"+path,json=data,
+        res=await client.post(os.environ.get("IMS_APP_URL","http://127.0.0.1:8100")+"/api/v1/cc/"+path,json=data,
                               headers={"Authorization":"Bearer "+os.environ["CC_IN"]})
-    return HTMLResponse('<meta charset="utf-8"><p>'+escape(str(res.json()))+'</p><a href="/">К обращениям</a>',res.status_code)
+    reply=res.json()
+    label=reply.get("incident_number") or reply.get("detail") or "Ответ принят"
+    return HTMLResponse('<meta charset="utf-8"><style>body{font:18px Segoe UI;margin:8%;color:#163552}</style>'
+                        +'<h2>'+escape(label)+'</h2><p>Сообщение '+escape(mid)+'</p><a href="/">К обращениям</a>',res.status_code)
