@@ -18,8 +18,19 @@ sessions = {}
 
 @asynccontextmanager
 async def lifespan(app):
+    from threading import Thread, Event
+    from .jobs import worker
     with database():
-        yield
+        stop=Event()
+        thread=Thread(target=worker,args=(stop,),daemon=True)
+        if os.getenv("IMS_JOBS")!="off":
+            thread.start()
+        try:
+            yield
+        finally:
+            stop.set()
+            if thread.is_alive():
+                thread.join()
 
 
 app = FastAPI(title="Служба поддержки", lifespan=lifespan)
@@ -185,6 +196,9 @@ def card(number:str,r:Request):
 
 @app.post("/incidents/{number}")
 def command(number:str,r:Request,f:dict=Depends(form)):
-    with transaction(True) as s:
-        services.act(s,profile(s,session(r)[0],True),number,f)
-    return redirect("/incidents/"+number)
+    from .jobs import timers
+    with integration.dispatch:
+        timers()
+        with transaction(True) as s:
+            services.act(s,profile(s,session(r)[0],True),number,f)
+    return redirect("/incidents/"+number+("?"+r.url.query if r.url.query else ""))

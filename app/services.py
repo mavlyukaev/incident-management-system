@@ -112,4 +112,5 @@ def act(s,u,number,f):
         require(rights_here["edit"])
         event(s,i,u["actor"],at,"Диагностика",note=("diagnostic",field(f,"text")))
     else:
-        require(False)
+        from .workflow import workflow
+        workflow(s,u,i,f,at,rights_here)

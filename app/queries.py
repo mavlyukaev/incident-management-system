@@ -53,4 +53,21 @@ def detail(s,number):
       from incident_event e join action_actor a on a.id=e.actor_id left join app_user u on u.id=a.user_id
       left join integration_client c on c.id=a.client_id left join incident_note n on n.event_id=e.id
       where incident_id=%s order by sequence desc""",i["id"])
-    return dict(i=i,events=events)
+    from .workflow import returned,MANUAL,subname
+    pk=i["id"]
+    requests=s.all("""select q.*,q.confirmed_at+interval '72 hours' deadline,m.processing_state sent
+      from clarification_request q left join integration_message m on m.request_id=q.id and m.kind='request'
+      where q.incident_id=%s order by q.id desc""",pk)
+    messages=s.all("""select m.external_id,m.kind,m.processing_state,m.accepted_at,a.ordinal,a.outcome,
+      a.started_at,m.request_id from integration_message m left join delivery_attempt a on a.message_id=m.id
+      left join incident_completion c on c.id=m.completion_id left join clarification_request q on q.id=m.request_id
+      where coalesce(m.registered_ei_id,c.incident_id,q.incident_id)=%s order by m.id desc,a.ordinal desc""",pk)
+    results=s.all("""select c.*,b.code,r.name reason from incident_completion c join completion_substatus b on b.id=c.substatus_id
+      join completion_reason r on r.id=c.reason_id where c.incident_id=%s order by ordinal desc""",pk)
+    for result in results:
+        result["label"]=subname(s,result["code"])
+    codes={x["code"]:x["name"] for x in s.all("""select b.* from allowed_completion_result a join completion_reason r
+        on r.id=a.reason_id join completion_substatus b on b.id=a.substatus_id where r.mode='manual'
+        and b.available_for_new and a.incident_kind=%s""",i["kind"]) if x["code"] in MANUAL}
+    return dict(i=i,events=events,requests=requests,messages=messages,returned=returned(s,i),
+                results=results,codes=codes,q=next((x for x in requests if not x["finished_at"]),None))

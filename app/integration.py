@@ -60,9 +60,15 @@ def process(mid):
         state="done"
         try:
             with s.connection.transaction():
-                i=register(s,f,client=m["client_id"],at=m["accepted_at"])
-                s.execute("update integration_message set registered_ei_id=%s where id=%s",i["id"],mid)
-                result=dict(http_status=201,body=dict(message_id=f["message_id"],incident_number=i["number"],status="assigned"))
+                if m["kind"]=="reply":
+                    from .workflow import answer
+                    if not answer(s,m,f):
+                        return dict(http_status=503,body=error(Refusal("Повторите после подтверждения",503),f["message_id"]))
+                    result=dict(http_status=200,body=dict(message_id=f["message_id"],accepted_at=m["accepted_at"].isoformat()))
+                else:
+                    i=register(s,f,client=m["client_id"],at=m["accepted_at"])
+                    s.execute("update integration_message set registered_ei_id=%s where id=%s",i["id"],mid)
+                    result=dict(http_status=201,body=dict(message_id=f["message_id"],incident_number=i["number"],status="assigned"))
         except Refusal as e:
             result=dict(http_status=e.status,body=error(e,f["message_id"]))
             state="rejected"
@@ -89,15 +95,23 @@ def accept(kind,f,auth):
                     return dict(http_status=409,body=error(Refusal("Конфликт ключа",409),f["message_id"]))
                 attempt(s,mid,"retry",now())
             else:
-                mid=message(s,client,kind,f,at)
+                rid=None
+                if kind=="reply":
+                    rid=s.value("""select q.id from integration_message m join clarification_request q on q.id=m.request_id
+                      join incident i on i.id=q.incident_id join single_incident e on e.incident_id=i.id
+                      where m.client_id=%s and m.direction='outbound' and m.kind='request' and m.external_id=%s
+                      and i.number=%s and e.external_request_id=%s""",client,f["request_ref"],f["incident_number"],f["external_request_id"])
+                    require(rid,"Запрос не найден",404)
+                mid=message(s,client,kind,f,at,rid)
         return process(mid)
 
 
+@router.post("/api/v1/cc/replies")
 @router.post("/api/v1/cc/registrations")
 async def receive(r:Request):
     try:
         require(r.headers.get("content-type","").split(";")[0]=="application/json","Требуется JSON",400)
-        kind="registration"
+        kind="reply" if r.url.path.endswith("replies") else "registration"
         f=parse(await r.body(),kind)
         out=await run_in_threadpool(accept,kind,f,r.headers.get("authorization",""))
         return JSONResponse(out["body"],out["http_status"])
