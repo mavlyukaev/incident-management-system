@@ -129,3 +129,62 @@ def change(r:Request,f:dict=Depends(form)):
     with transaction(True) as s:
         administer(s,profile(s,session(r)[0],True),f)
     return redirect("/admin?kind="+f["kind"])
+
+from . import services, integration, queries
+from .access import engineer
+from urllib.parse import urlencode
+
+app.include_router(integration.router)
+
+
+def sla(seconds):
+    n=abs(int(seconds))
+    return ("−" if seconds<0 else "")+f"{n//3600:02}:{n//60%60:02}:{n%60:02}"
+
+
+templates.env.filters.update(sla=sla,dt=lambda x:x.strftime("%d.%m.%Y %H:%M:%S") if x else "—")
+
+
+@app.get("/")
+def index():
+    return redirect("/login")
+
+
+@app.get("/incidents")
+def queue(r:Request):
+    f=dict(r.query_params)
+    num=max(1,int(f.pop("page",1)))
+    with transaction() as s:
+        user=profile(s,session(r)[0])
+        rows=queries.search(s,dict(f,page=num))
+        return page(r,"queue",user,rows=rows,f=f,num=num,filters=urlencode(f),**queries.choices(s))
+
+
+@app.get("/incidents/mass/new")
+def new(r:Request):
+    with transaction() as s:
+        u=profile(s,session(r)[0])
+        engineer(u)
+        return page(r,"new",u,**queries.choices(s))
+
+
+@app.post("/incidents/mass/new")
+def create(r:Request,f:dict=Depends(form)):
+    with transaction(True) as s:
+        i=services.register(s,f,profile(s,session(r)[0],True))
+    return redirect("/incidents/"+i["number"])
+
+
+@app.get("/incidents/{number}")
+def card(number:str,r:Request):
+    with transaction() as s:
+        u=profile(s,session(r)[0])
+        data=queries.detail(s,number)
+        return page(r,"card",u,rights=services.rights(u,data["i"]),**data,**queries.choices(s))
+
+
+@app.post("/incidents/{number}")
+def command(number:str,r:Request,f:dict=Depends(form)):
+    with transaction(True) as s:
+        services.act(s,profile(s,session(r)[0],True),number,f)
+    return redirect("/incidents/"+number)

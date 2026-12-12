@@ -1,0 +1,6 @@
+<label>Краткое описание<input name="summary" required></label>
+<label>Описание и обоснование<textarea name="description" required></textarea></label>
+<div class="grid"><label>Принадлежность продукта<select name="ownership" required><option value="">Выберите</option><option value="own">Свой</option><option value="supplier">Поставщика</option></select></label>
+<label>Начало, UTC<input name="started" type="datetime-local" required></label>
+{% for k,title in [('consumers','Влияние на потребителей'),('sales','Влияние на продажи')] %}<label>{{title}}<select name="{{k}}" required><option value="">Выберите</option><option value="yes">Да</option><option value="no">Нет</option></select></label>{% endfor %}
+{% for k,title,opts in [('impact','Степень влияния',levels),('product','Продукт',products),('team','Команда поддержки',teams)] %}<label>{{title}}<select name="{{k}}" required><option value="">Выберите</option>{% for o in opts if k!='team' or o.id in user.teams or (user.coord or i is defined) and o.purpose=='support' %}<option value="{{o.code}}">{{o.name}}</option>{% endfor %}</select></label>{% endfor %}</div>
