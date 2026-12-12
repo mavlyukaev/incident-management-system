@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<h1>Управление доступом и справочниками</h1><nav>{% for k,v in catalog.items() %}<a href="?kind={{k}}">{{v[1]}}</a>{% endfor %}</nav>
+<section class="panel"><h2>{{catalog[kind][1]}}</h2>
+<form method="post">{{guard()}}<input type="hidden" name="kind" value="{{kind}}">
+{% if kind in ['membership','ei_rule','mi_rule'] %}
+{% for k in {'membership':['user','team'],'ei_rule':['product','problem'],'mi_rule':['impact']}[kind] %}
+<select name="{{k}}_id">{% for row in data[k] %}<option value="{{row.id}}">{{row.name or row.display_name}}</option>{% endfor %}</select>
+{% endfor %}{% if kind!='membership' %}<input name="duration_seconds" type="number" min="1" placeholder="Секунды" required>{% endif %}
+{% else %}<input name="code" placeholder="Код или логин" required><input name="name" placeholder="Название или ФИО" required>
+{% if kind=='user' %}<select name="category"><option value="engineer">Инженер</option><option value="senior">Старший инженер</option><option value="administrator">Администратор</option></select>{% elif kind in ['impact','urgency'] %}<input type="number" name="sort_order" placeholder="Порядок" required>{% endif %}{% endif %}<button>Добавить</button></form>
+{% for row in data[kind] %}<form class="row" method="post">{{guard()}}<input type="hidden" name="kind" value="{{kind}}"><input type="hidden" name="id" value="{{row.id}}">
+#{{row.id}} {{row.name or row.display_name}} {{row.code or row.login}} {{row.access_category|default('')}}
+{% if kind=='membership' %}{{(data.user|selectattr('id','eq',row.user_id)|first).display_name}} · {{(data.team|selectattr('id','eq',row.team_id)|first).name}}{% if not row.ended_at %}<button>Исключить</button>{% else %}Завершено{% endif %}
+{% elif row.edition %}Продукт {{row.product_id}} · Класс {{row.problem_id or row.impact_id}} · Редакция {{row.edition}} · {{row.duration_seconds}} с
+{% else %}{% if row.name %}<input name="rename" placeholder="Новое название"><button>Переименовать</button>{% endif %}
+{% if row.active is defined and row.purpose!='coordinators' %}<button class="light" name="toggle" value="1">{{'Отключить' if row.active else 'Включить'}}</button>{% endif %}{% endif %}</form>{% endfor %}</section>
+<h2>Журнал изменений</h2>{% for x in events %}<p>{{x.occurred_at}} · {{x.display_name}} · {{x.action}} · {{x.attribute_path}} · {{x.old_value}} → {{x.new_value}}</p>{% endfor %}
+{% endblock %}

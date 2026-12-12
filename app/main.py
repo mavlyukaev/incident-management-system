@@ -1,15 +1,131 @@
-"""Минимальное приложение для проверки среды разработки."""
+import secrets
+import time
+from pathlib import Path
+from contextlib import asynccontextmanager
+from urllib.parse import parse_qsl
+import psycopg
+from fastapi import FastAPI, Request, Depends
+from fastapi.responses import RedirectResponse, HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from .storage import database, transaction, Refusal, require
+from .access import profile, authenticate, administer, catalog, field, os
 
-from fastapi import FastAPI
-
-app = FastAPI(
-    title="ИС регистрации и обработки IT-инцидентов",
-    version="0.1.0",
-    description="Технический каркас учебного проекта. Бизнес-функции не реализованы.",
-)
+base = Path(__file__).parent
+templates = Jinja2Templates(directory=base/"templates")
+sessions = {}
 
 
-@app.get("/health", tags=["Технические проверки"])
-async def health() -> dict[str, str]:
-    """Проверить доступность приложения без обращения к базе данных."""
-    return {"status": "ok"}
+@asynccontextmanager
+async def lifespan(app):
+    with database():
+        yield
+
+
+app = FastAPI(title="Служба поддержки", lifespan=lifespan)
+app.mount("/static",StaticFiles(directory=base/"static"))
+
+
+@app.get("/health")
+def health():
+    return {"status":"ok"}
+
+
+def session(r):
+    key = r.cookies.get("sid")
+    user,csrf,expires = sessions.get(key,(None,None,0))
+    require(expires>time.time(),"Войдите снова",401)
+    require(user or r.url.path=="/login","Войдите в систему",401)
+    return user,csrf
+
+
+async def form(r:Request):
+    require(r.headers.get("content-type","").split(";")[0]=="application/x-www-form-urlencoded")
+    f = dict(parse_qsl((await r.body()).decode(),keep_blank_values=True))
+    require(secrets.compare_digest(session(r)[1].encode(),f.get("csrf","").encode()),"Обновите форму")
+    return f
+
+
+def page(r,name,user=None,**data):
+    return templates.TemplateResponse(request=r,name=name+".html",
+        context=dict(user=user,csrf=session(r)[1] if user else "",**data),
+        headers={"Cache-Control":"no-store"})
+
+
+@app.exception_handler(Refusal)
+def refused(r,err):
+    if err.status==401:
+        sessions.pop(r.cookies.get("sid"),None)
+    res = page(r,"error",error=err.detail,login=err.status==401)
+    res.status_code=err.status
+    return res
+
+
+@app.exception_handler(ValueError)
+@app.exception_handler(KeyError)
+@app.exception_handler(psycopg.Error)
+def invalid(r,err):
+    import logging
+    logging.warning("Rejected operation %s %s", type(err).__name__,getattr(err,"sqlstate",""))
+    return refused(r,Refusal("Сохранение отклонено. Проверьте поля и актуальность данных.",409))
+
+
+@app.get("/login")
+def login(r:Request):
+    return page(r,"login",token=issue(r,None))
+
+
+@app.post("/login")
+def enter(r:Request, f:dict=Depends(form)):
+    subject = authenticate(field(f,"login"),f.get("password",""))
+    with transaction() as s:
+        profile(s,subject)
+    sessions.pop(r.cookies.get("sid"),None)
+    issue(r,subject)
+    return redirect("/incidents")
+
+
+def redirect(url):
+    return RedirectResponse(url,303)
+
+
+@app.middleware("http")
+async def cookie(r,call_next):
+    res = await call_next(r)
+    if getattr(r.state,"new_session",False):
+        res.set_cookie("sid",r.state.new_session,httponly=True,samesite="strict",
+                       secure=os.getenv("IMS_MODE")!="demo",max_age=28800)
+    return res
+
+
+def issue(r,subject):
+    key = secrets.token_urlsafe()
+    csrf = secrets.token_urlsafe()
+    sessions[key]=(subject,csrf,time.time()+28800)
+    r.state.new_session=key
+    return csrf
+
+
+@app.post("/logout")
+def logout(r:Request,f:dict=Depends(form)):
+    sessions.pop(r.cookies.get("sid"),None)
+    return redirect("/login")
+
+
+@app.get("/admin")
+def admin(r:Request,kind:str="user"):
+    with transaction() as s:
+        u=profile(s,session(r)[0])
+        require(u["admin"] and kind in catalog)
+        data={k:s.all(f"select * from {t} order by id") for k,(t,_) in catalog.items()}
+        events=s.all("""select e.action,e.occurred_at,u.display_name,c.attribute_path,c.old_value,c.new_value
+          from admin_event e join action_actor a on a.id=e.actor_id join app_user u on u.id=a.user_id
+          join admin_attribute_change c on c.event_id=e.id order by e.id desc""")
+    return page(r,"admin",u,kind=kind,data=data,catalog=catalog,events=events)
+
+
+@app.post("/admin")
+def change(r:Request,f:dict=Depends(form)):
+    with transaction(True) as s:
+        administer(s,profile(s,session(r)[0],True),f)
+    return redirect("/admin?kind="+f["kind"])

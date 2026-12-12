@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block body %}<section class="panel"><h2>{{error}}</h2><a href="/login">Войти</a>{% if not login %} · <button onclick="history.back()">Вернуться к вводу</button> <a href="/incidents">Обновить очередь</a>{% endif %}</section>{% endblock %}
