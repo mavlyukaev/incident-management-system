@@ -31,6 +31,7 @@
 {% for x in results %}<h3>{{x.label}} · {{x.completed_at|dt}}</h3>{{x.reason}}<p>{{x.solution}}</p>{% endfor %}
 </section>
 <section class="panel tab" hidden id="exchange"><h2>Запросы</h2>{% for x in requests %}<p>№ {{x.id}} · {{x.text}} · Подтверждение {{x.confirmed_at|dt}} · Срок {{x.deadline|dt}} · {{x.finish_reason|ru if x.finish_reason else 'Не завершён'}}</p>{% endfor %}<h2>Журнал обмена</h2>{% for x in messages %}<div class="row">{{'Вход' if x.direction=='inbound' else 'Выход'}} · {{x.kind|ru}} · {{x.external_id}} · {{x.processing_state|ru}} · {{x.accepted_at|dt}} · Попытка {{x.ordinal or '—'}} · {{x.started_at|dt}} · {{x.outcome|ru or '—'}} · Запрос {{x.request_id or '—'}}</div>{% endfor %}</section>
-<section class="panel tab" hidden id="history"><h2>Рабочие записи</h2>{% for x in events if x.text %}<p>{{x.occurred_at|dt}} · {{x.author}}<br>{{x.text}}</p>{% endfor %}
-<h2>События</h2>{% for x in events %}<div class="row">{{x.sequence}} · {{x.occurred_at|dt}} · {{x.author}} · {{x.kind|ru}} {% if x.solution %} · {{x.solution}}{% endif %} {% for k,v in (x.delta or {}).items() %}<div>{{k|ru}} · {{v[0]|ru}} → {{v[1]|ru}}</div>{% endfor %}</div>{% endfor %}</section>
+<section class="panel tab" hidden id="history"><small>Имена и названия из справочников показаны на момент просмотра. ID и значения нормативов сохранены в событиях.</small>
+<h2>Рабочие записи</h2>{% for x in events if x.text %}<p>{{x.occurred_at|dt}} · {{x.author}}<br>{{x.text}}</p>{% endfor %}
+<h2>События</h2>{% for x in events %}<div class="row">{{x.sequence}} · {{x.occurred_at|dt}} · {{x.author}} · {{x.kind|ru}} {% if x.solution %} · {{x.solution}}{% endif %} {% for k,v in x.changes.items() %}<div>{{ 'Норматив SLA' if k == 'duration_seconds' else k|ru }} · {{v[0]|ru if k == 'status' else v[0]}} → {{v[1]|ru if k == 'status' else v[1]}}</div>{% endfor %}</div>{% endfor %}</section>
 {% endblock %}

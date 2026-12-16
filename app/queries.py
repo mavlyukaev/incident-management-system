@@ -73,6 +73,53 @@ def choices(s):
                 users=s.all("select * from app_user where access_category='engineer' order by display_name"))
 
 
+def history_changes(s, events):
+    """Resolve current directory labels once, retaining the original JSON deltas."""
+    from .links import edges
+    links = {edge[-1] for edge in edges.values()}
+    ids = {key: set() for key in ("team", "assignee", "impact_id")}
+    for event in events:
+        for key, pair in (event["delta"] or {}).items():
+            if key in ids:
+                ids[key].update(value for value in pair if type(value) is int)
+
+    rows = s.all("""
+        select 'team' kind, id, name, active from support_team where id = any(%s)
+        union all
+        select 'assignee', id, display_name, active from app_user where id = any(%s)
+        union all
+        select 'impact_id', id, name, true from impact_level where id = any(%s)
+    """, list(ids["team"]), list(ids["assignee"]), list(ids["impact_id"]))
+    directory = {(row["kind"], row["id"]): row for row in rows}
+
+    def display(key, value, number):
+        if value is None:
+            return "Без исполнителя" if key == "assignee" else "—"
+        if key in ids:
+            row = directory.get((key, value)) if type(value) is int else None
+            if not row:
+                return f"Нет в справочнике (ID {value})"
+            suffix = "" if row["active"] else ", неактивно"
+            return f"{row['name']} (ID {value}{suffix})"
+        if key in links:
+            return f"{number or 'Номер неизвестен'} (ID {value})"
+        if key == "duration_seconds" and type(value) is int:
+            hours, rest = divmod(value, 3600)
+            minutes, seconds = divmod(rest, 60)
+            return " ".join(f"{n} {unit}" for n, unit in
+                            [(hours, "ч"), (minutes, "мин"), (seconds, "с")] if n) or "0 с"
+        return value
+
+    for event in events:
+        delta = event["delta"] or {}
+        numbers = delta.get("Номер", (None, None))
+        event["changes"] = {
+            key: [display(key, value, numbers[j]) for j, value in enumerate(pair)]
+            for key, pair in delta.items()
+            if key != "Номер" or not links.intersection(delta)
+        }
+
+
 def detail(s,number):
     i=s.one(QUERY+" where i.number=%s",now(),number)
     require(i,"Карточка не найдена",404)
@@ -82,7 +129,8 @@ def detail(s,number):
       from incident_event e join action_actor a on a.id=e.actor_id left join app_user u on u.id=a.user_id
       left join integration_client c on c.id=a.client_id left join incident_note n on n.event_id=e.id left join incident_completion ic on ic.id=e.completion_id
       where e.incident_id=%s order by sequence desc""",i["id"])
-    from .workflow import returned,MANUAL,subname
+    history_changes(s, events)
+    from .workflow import returned,MANUAL
     pk=i["id"]
     requests=s.all("""select q.*,q.confirmed_at+interval '72 hours' deadline,m.processing_state sent
       from clarification_request q left join integration_message m on m.request_id=q.id and m.kind='request'
@@ -91,10 +139,11 @@ def detail(s,number):
       a.started_at,m.request_id from integration_message m left join delivery_attempt a on a.message_id=m.id
       left join incident_completion c on c.id=m.completion_id left join clarification_request q on q.id=m.request_id
       where coalesce(m.registered_ei_id,c.incident_id,q.incident_id)=%s order by m.id desc,a.ordinal desc""",pk)
-    results=s.all("""select c.*,b.code,r.name reason from incident_completion c join completion_substatus b on b.id=c.substatus_id
+    results=s.all("""select c.*,b.code,b.name substatus_name,r.name reason from incident_completion c join completion_substatus b on b.id=c.substatus_id
       join completion_reason r on r.id=c.reason_id where c.incident_id=%s order by ordinal desc""",pk)
     for result in results:
-        result["label"]=subname(s,result["code"])
+        result["label"]=("Закрыт как дубль" if result["code"] in ("mi_duplicate", "ei_duplicate")
+                         else result["substatus_name"])
     codes={x["code"]:x["name"] for x in s.all("""select b.* from allowed_completion_result a join completion_reason r
         on r.id=a.reason_id join completion_substatus b on b.id=a.substatus_id where r.mode='manual'
         and b.available_for_new and a.incident_kind=%s""",i["kind"]) if x["code"] in MANUAL}
