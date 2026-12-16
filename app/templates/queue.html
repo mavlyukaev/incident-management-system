@@ -13,7 +13,10 @@
 {% if not errors %}
 <section class="panel table"><table><thead><tr><th>Тип и номер</th><th>Проблема</th><th>Команда</th><th>Состояние</th><th>Остаток SLA</th></tr></thead>
 {% for i in rows[:25] %}<tr class="ticket"><td><a href="/incidents/{{i.number}}?{{request.url.query}}">{{i.number}}</a><div>{{i.registered_at|dt}}</div></td>
-<td><b>{{(i.summary or i.description)|truncate(72)}}</b><div>{{i.product}} · {{i.impact}}</div></td><td>{{i.team}}<div>{{i.person or 'Без исполнителя'}}</div></td><td><span class="tag {{i.state}}">{{i.status}}</span>{% if i.mode=='mi_master_wait' %}<div>Ожидает завершения мастера</div>{% endif %}</td><td class="remaining {{'late' if i.remaining<=0}}">{{i.remaining|sla}} {{'Ⅱ' if i.mode!='counted'}}</td></tr>
+<td><b>{{(i.summary or i.description)|truncate(72)}}</b><div>{{i.product}}</div>
+<div>Влияние · {{i.impact}}</div>
+{% if i.kind == 'ei' %}<div>Срочность · {{i.urgency}}</div>{% endif %}
+</td><td>{{i.team}}<div>{{i.person or 'Без исполнителя'}}</div></td><td><span class="tag {{i.state}}">{{i.status}}</span>{% if i.mode=='mi_master_wait' %}<div>Ожидает завершения мастера</div>{% endif %}</td><td class="remaining {{'late' if i.remaining<=0}}">{{i.remaining|sla}} {{'Ⅱ' if i.mode!='counted'}}</td></tr>
 {% else %}<tr><td colspan="5">Инцидентов по заданным условиям нет</td></tr>{% endfor %}</table></section>
 <nav>{% if num>1 %}<a href="?{{filters}}&page={{num-1}}">← Назад</a>{% endif %}Страница {{num}}{% if rows|length>25 %}<a href="?{{filters}}&page={{num+1}}">Далее →</a>{% endif %}</nav>
 {% endif %}{% endblock %}
