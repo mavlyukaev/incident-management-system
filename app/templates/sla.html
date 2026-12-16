@@ -1,0 +1,12 @@
+{% macro balance(i) %}
+{% set r = i.remaining %}
+<span>{{ 'Просрочен' if r <= 0 else 'Осталось' }}</span><br>
+{{ 'менее 1 с' if 0 < r|abs < 1 else r|abs|sla }}
+{% if i.mode != 'counted' %}
+<small class="sla-mode">{{ {
+  'closed': 'Учёт завершён',
+  'cc_wait': 'Пауза КЦ',
+  'mi_master_wait': 'Пауза · Ожидает завершения мастера'
+}[i.mode] }}</small>
+{% endif %}
+{% endmacro %}
