@@ -1,12 +1,19 @@
 {% extends "base.html" %}{% block body %}
 <small>ОПЕРАЦИОННЫЙ ЦЕНТР</small><h1>Очередь инцидентов</h1>
-<details class="filter-box" {{ "open" if f else "" }}><summary>Фильтры и поиск</summary><form class="panel filters"><label>Номер<input name="number" placeholder="Все номера" value="{{f.number}}"></label>
+<details class="filter-box" {{ "open" if f or errors else "" }}><summary>Фильтры и поиск</summary>
+{% if errors %}<div class="panel late" role="alert">
+{% for message in errors.values() %}<p>{{message}}</p>{% endfor %}
+{% if 'page' in errors %}Нажмите «Найти», чтобы открыть первую страницу.{% endif %}
+</div>{% endif %}
+<form class="panel filters"><label>Номер<input name="number" placeholder="Все номера" value="{{f.number}}"></label>
 {% for k,label,opts in [('status','Статус',statuses),('person','Исполнитель',users)] %}
 <label>{{label}}<select name="{{k}}"><option value="">Все</option>{% for o in opts %}{% set v=o.code or o.id %}<option value="{{v}}" {{'selected' if f[k]==v|string}}>{{o.name or o.display_name}}</option>{% endfor %}</select></label>{% endfor %}
 {% for k,label in [('start','От'),('end','До')] %}<label>{{label}}<input type="date" name="{{k}}" value="{{f[k]}}"></label>{% endfor %}
 <label><input name="late" type="checkbox" {{'checked' if f.late}}> Просрочены</label><button>Найти</button><a href="/incidents">Сбросить</a></form></details>
+{% if not errors %}
 <section class="panel table"><table><thead><tr><th>Тип и номер</th><th>Проблема</th><th>Команда</th><th>Состояние</th><th>Остаток SLA</th></tr></thead>
 {% for i in rows[:25] %}<tr class="ticket"><td><a href="/incidents/{{i.number}}?{{request.url.query}}">{{i.number}}</a><div>{{i.registered_at|dt}}</div></td>
 <td><b>{{(i.summary or i.description)|truncate(72)}}</b><div>{{i.product}} · {{i.impact}}</div></td><td>{{i.team}}<div>{{i.person or 'Без исполнителя'}}</div></td><td><span class="tag {{i.state}}">{{i.status}}</span>{% if i.mode=='mi_master_wait' %}<div>Ожидает завершения мастера</div>{% endif %}</td><td class="remaining {{'late' if i.remaining<=0}}">{{i.remaining|sla}} {{'Ⅱ' if i.mode!='counted'}}</td></tr>
 {% else %}<tr><td colspan="5">Инцидентов по заданным условиям нет</td></tr>{% endfor %}</table></section>
-<nav>{% if num>1 %}<a href="?{{filters}}&page={{num-1}}">← Назад</a>{% endif %}Страница {{num}}{% if rows|length>25 %}<a href="?{{filters}}&page={{num+1}}">Далее →</a>{% endif %}</nav>{% endblock %}
+<nav>{% if num>1 %}<a href="?{{filters}}&page={{num-1}}">← Назад</a>{% endif %}Страница {{num}}{% if rows|length>25 %}<a href="?{{filters}}&page={{num+1}}">Далее →</a>{% endif %}</nav>
+{% endif %}{% endblock %}

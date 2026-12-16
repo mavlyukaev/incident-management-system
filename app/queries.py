@@ -23,11 +23,40 @@ group by incident_id) a on a.incident_id=i.id
 """
 
 
+def queue_errors(f, page, options):
+    errors = {}
+    if not (page.isascii() and page.isdecimal() and len(page) <= 18
+            and 1 <= int(page) <= (2**63 - 1) // 25 + 1):
+        errors["page"] = "Номер страницы должен быть целым положительным числом в допустимом диапазоне."
+    for key, label in (("start", "Начальная"), ("end", "Конечная")):
+        if f.get(key):
+            try:
+                if date.fromisoformat(f[key]).isoformat() != f[key]:
+                    raise ValueError
+            except ValueError:
+                errors[key] = label + " дата неверна. Выберите дату в календаре."
+    if (f.get("start") and f.get("end") and "start" not in errors
+            and "end" not in errors and f["start"] > f["end"]):
+        errors["end"] = "Начальная дата не может быть позже конечной."
+    if f.get("status") and f["status"] not in {x["code"] for x in options["statuses"]}:
+        errors["status"] = "Выберите статус из списка."
+    if f.get("person") and f["person"] not in {str(x["id"]) for x in options["users"]}:
+        errors["person"] = "Выберите исполнителя из списка."
+    if f.get("late") not in (None, "", "on", "1"):
+        errors["late"] = "Задайте отбор просроченных с помощью флажка."
+    if "\x00" in f.get("number", ""):
+        errors["number"] = "Номер содержит недопустимый символ."
+    return errors
+
+
 def search(s,f,at=None):
     where=["true"]
     args=[at or now()]
     for k,cond in dict(number="i.number=",status="st.code=",person="i.assignee_id=",start="i.registered_at>=",end="i.registered_at<").items():
         if f.get(k):
+            # The last representable day has no next Python date.
+            if k == "end" and f[k] == date.max.isoformat():
+                continue
             where.append(cond+"%s")
             args.append(date.fromisoformat(f[k])+timedelta(days=k=="end") if k in ("start","end") else f[k])
     page=max(1,int(f.get("page",1)))

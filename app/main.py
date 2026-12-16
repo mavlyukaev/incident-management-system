@@ -174,12 +174,20 @@ def index():
 
 @app.get("/incidents")
 def queue(r:Request):
-    f=dict(r.query_params)
-    num=max(1,int(f.pop("page",1)))
     with transaction() as s:
         user=profile(s,session(r)[0])
-        rows=queries.search(s,dict(f,page=num))
-        return page(r,"queue",user,rows=rows,f=f,num=num,filters=urlencode(f),**queries.choices(s))
+        options = queries.choices(s)
+        f = dict(r.query_params)
+        raw_page = f.pop("page", "1")
+        errors = queries.queue_errors(f, raw_page, options)
+        if errors:
+            response = page(r, "queue", user, f=f, errors=errors, **options)
+            response.status_code = 422
+            return response
+        num = int(raw_page)
+        rows = queries.search(s, dict(f, page=num))
+        return page(r, "queue", user, rows=rows, f=f, num=num,
+                    filters=urlencode(f), errors={}, **options)
 
 
 @app.get("/incidents/mass/new")
