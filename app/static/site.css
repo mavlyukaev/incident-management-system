@@ -17,3 +17,10 @@ main{padding-top:18px}.filter-box{background:white;border:1px solid #dfe6ee;bord
 nav strong{margin-right:0;font-size:18px}header nav{font-size:13px;padding:10px 4%;gap:8px}header button{padding:5px 8px}h1{font-size:22px}.tabs{gap:5px}.tabs button{padding:8px;font-size:13px}
 h2{font-size:19px}.summary article:last-child{grid-row:1}.summary p{margin:5px 0}.summary h2{margin-bottom:5px}.panel{margin:12px 0}
 }
+.sla-mode{display:block;font-size:13px;font-weight:400;color:#475d74;white-space:normal;max-width:16em}
+.ticket .remaining{white-space:normal}
+@media(max-width:480px){
+  .table tr.ticket{grid-template-columns:minmax(0,1fr)}
+  .ticket .remaining{grid-column:1;grid-row:auto;text-align:left}
+  .ticket .remaining br{display:none}
+}
